@@ -31,3 +31,7 @@ def test_espera_el_log_y_avisa_aunque_no_llegue(monkeypatch):
     monkeypatch.setattr(notify, "gh", gh)
     assert notify.job_log("r", 1, wait=0) == "BLOQUEA x"
     assert notify.job_log("r", 1, attempts=2, wait=0) == ""
+
+
+def test_quita_codigos_de_color_y_de_control():
+    assert findings("\x1b[31mBLOQUEA \x1b[1mx\x1b[0m\x07") == ["BLOQUEA x"]
