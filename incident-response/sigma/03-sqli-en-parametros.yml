@@ -1,0 +1,37 @@
+title: Patrones de inyección SQL en parámetros de consulta
+id: f7f42721-f9cf-4cc4-ac30-9f4e3fa9d48b
+status: experimental
+description: |
+  Detecta sintaxis de inyección SQL en la query string, en texto plano o codificada como URL.
+  La app no escribe la query en su propio log para no filtrar datos personales, así que la fuente
+  prevista son los logs del WAF (campo httpRequest.args) o del ALB, mapeados a cs-uri-query.
+references:
+  - https://attack.mitre.org/versions/v14/techniques/T1190/
+  - https://owasp.org/Top10/A03_2021-Injection/
+author: PublicAlex
+date: 2026-12-28
+tags:
+  - attack.initial-access
+  - attack.t1190
+logsource:
+  category: webserver
+detection:
+  union:
+    cs-uri-query|re|i: 'union([\s+]|%20|%09|%0a|/\*.*\*/)+(all([\s+]|%20|/\*.*\*/)+)?select'
+  tautology:
+    cs-uri-query|re|i: '(''|%27|"|%22)([\s+]|%20)*(or|and)([\s+]|%20)+(''|%27|"|%22)?[0-9a-z]+(''|%27|"|%22)?([\s+]|%20)*(=|%3d)'
+  comment:
+    cs-uri-query|re|i: '(''|%27)([\s+]|%20|;|%3b|\))*(--|%2d%2d|%23)'
+  time_or_schema:
+    cs-uri-query|re|i: '(sleep(\(|%28)[0-9]|benchmark(\(|%28)|pg_sleep|waitfor([\s+]|%20)+delay|information_schema|sqlite_master)'
+  condition: 1 of them
+fields:
+  - c-ip
+  - cs-method
+  - cs-uri-stem
+  - cs-uri-query
+  - sc-status
+falsepositives:
+  - Escaneo ZAP del pipeline. Ocurre en un entorno efímero de CI y no llega a producción.
+  - Búsquedas legítimas que contengan frases SQL, por ejemplo en un foro técnico.
+level: high

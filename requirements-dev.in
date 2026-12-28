@@ -1,2 +1,4 @@
 -r requirements.in
 pytest
+pysigma
+pysigma-backend-sqlite

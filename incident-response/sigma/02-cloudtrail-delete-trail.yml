@@ -1,0 +1,32 @@
+title: Intento de borrar o detener CloudTrail
+id: 021df534-7db7-4e24-b027-1f657e614d7c
+status: experimental
+description: |
+  Detecta cloudtrail:DeleteTrail y StopLogging, tengan éxito o no. No filtra por errorCode a propósito:
+  en el incidente (T+01:45) la SCP bloqueó la llamada, y ese AccessDenied es la mejor señal disponible.
+references:
+  - https://attack.mitre.org/versions/v14/techniques/T1562/008/
+author: PublicAlex
+date: 2026-12-28
+tags:
+  - attack.defense-evasion
+  - attack.t1562.008
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - DeleteTrail
+      - StopLogging
+  condition: selection
+fields:
+  - eventTime
+  - userIdentity.arn
+  - sourceIPAddress
+  - requestParameters.name
+  - errorCode
+falsepositives:
+  - Desmontaje planificado de un entorno con Terraform. En producción no se espera ninguno.
+level: critical

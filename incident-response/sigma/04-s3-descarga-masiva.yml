@@ -1,0 +1,47 @@
+title: Lectura de objeto S3
+id: 61b5c2e0-b8c7-43fc-aefc-31d73112fb59
+name: s3_get_object
+status: experimental
+description: Regla base de la correlación. Por sí sola no genera alertas.
+author: PublicAlex
+date: 2026-12-28
+logsource:
+  product: aws
+  service: cloudtrail
+  definition: Requiere eventos de datos de S3 en CloudTrail (activos en modules/security-baseline).
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName: GetObject
+    userIdentity.type: IAMUser
+  condition: selection
+falsepositives:
+  - Ninguno por sí sola. Ver la correlación.
+level: informational
+---
+title: Descarga masiva de S3 por un mismo usuario IAM
+id: 09ff341d-5669-4859-ae83-3f804485fafd
+status: experimental
+description: |
+  Más de 100 GetObject en 5 minutos del mismo usuario IAM sobre el mismo bucket. En el incidente
+  (T+00:35) hubo 387 en 8 minutos, unos 242 por cada 5 minutos.
+references:
+  - https://attack.mitre.org/versions/v14/techniques/T1530/
+author: PublicAlex
+date: 2026-12-28
+tags:
+  - attack.collection
+  - attack.t1530
+correlation:
+  type: event_count
+  rules:
+    - s3_get_object
+  group-by:
+    - userIdentity.arn
+    - requestParameters.bucketName
+  timespan: 5m
+  condition:
+    gt: 100
+falsepositives:
+  - Copias de seguridad, migraciones o procesos por lotes con usuario IAM. Deberían usar un rol, que esta regla no cuenta.
+level: high
