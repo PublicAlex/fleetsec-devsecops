@@ -173,7 +173,7 @@ resource "aws_s3_object" "current" {
   content = filesha256(var.app_image_tar)
 
   lifecycle {
-    ignore_changes = [content]
+    ignore_changes = all
   }
   depends_on = [aws_s3_object.image]
 }
