@@ -1,0 +1,58 @@
+# OWASP ZAP Automation Framework. El Bearer JWT llega por la variable ZAP_AUTH_HEADER_VALUE.
+env:
+  contexts:
+    - name: staging
+      urls: ["http://staging:8000"]
+      includePaths: ["http://staging:8000/.*"]
+  parameters:
+    # El importador marca como error los cuerpos XML, que se envian abajo con requestor.
+    # scripts/dast.sh comprueba que el escaneo activo termine.
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: openapi
+    parameters:
+      apiUrl: http://staging:8000/openapi.json
+      targetUrl: http://staging:8000
+      context: staging
+  - type: requestor
+    requests:
+      - name: registro valido
+        url: http://staging:8000/auth/register
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"email":"conductor@fleetsec.example","name":"Ana","document":"1000000000","password":"frase larga de ejemplo"}'
+        responseCode: 201
+      - name: vehiculo valido
+        url: http://staging:8000/vehicles
+        method: POST
+        headers: ["Content-Type: application/json"]
+        data: '{"plate":"ABC123","model":"NPR"}'
+        responseCode: 201
+      - name: vehiculo propio
+        url: http://staging:8000/vehicles/1
+        method: GET
+        responseCode: 200
+      - name: telemetria XML
+        url: http://staging:8000/telemetry/import
+        method: POST
+        headers: ["Content-Type: application/xml"]
+        data: '<positions><position plate="ABC123" lat="4.65" lon="-74.05"/></positions>'
+        responseCode: 200
+      - name: reporte valido
+        url: http://staging:8000/reports?file=resumen-semanal.txt
+        method: GET
+        responseCode: 200
+  - type: passiveScan-wait
+    parameters: {maxDuration: 1}
+  - type: activeScan
+    parameters:
+      context: staging
+      maxScanDurationInMins: 5
+      threadPerHost: 4
+  - type: passiveScan-wait
+    parameters: {maxDuration: 1}
+  - type: report
+    parameters: {template: traditional-json, reportDir: /zap/wrk/out, reportFile: zap.json}
+  - type: report
+    parameters: {template: traditional-html, reportDir: /zap/wrk/out, reportFile: zap.html}
