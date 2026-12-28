@@ -1,0 +1,15 @@
+.venv/
+.tools/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+# Enunciado de la prueba: documento de terceros
+Prueba_Tecnica_*.pdf
