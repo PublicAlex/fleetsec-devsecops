@@ -180,6 +180,8 @@ jobs:
 
   # Unico check obligatorio en staging y main. Si algo falla, solo lo aprueba un break-glass valido.
   gate:
+    # GitHub da por bueno un check obligatorio omitido: en ramas de trabajo no puede llamarse "gate".
+    name: ${{ (github.event_name != 'push' || github.ref_name == 'staging' || github.ref_name == 'main') && 'gate' || 'gate-no-aplica' }}
     if: always() && (github.event_name != 'push' || github.ref_name == 'staging' || github.ref_name == 'main')
     needs: [secrets, sast, tests, container, iac, dast]
     runs-on: ubuntu-24.04
