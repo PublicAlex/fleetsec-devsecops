@@ -1,0 +1,53 @@
+rules:
+  - id: fleetsec-sql-dinamico
+    languages: [python]
+    severity: ERROR
+    message: Consulta SQL construida con texto dinamico (CWE-89). Usar parametros "?".
+    metadata: {cwe: CWE-89, owasp: "A03:2021"}
+    patterns:
+      - pattern-either:
+          - pattern: $DB.$METHOD(f"...{$X}...", ...)
+          - pattern: $DB.$METHOD("..." + $X, ...)
+          - pattern: $DB.$METHOD($X + "...", ...)
+          - pattern: $DB.$METHOD("..." % $X, ...)
+          - pattern: $DB.$METHOD("...".format(...), ...)
+          - patterns:
+              - pattern: $DB.$METHOD($QUERY, ...)
+              - pattern-inside: |
+                  $QUERY = f"...{$X}..."
+                  ...
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: ^(execute|executemany|executescript)$
+
+  - id: fleetsec-jwt-algoritmo-no-fijado
+    languages: [python]
+    severity: ERROR
+    message: jwt.decode debe fijar algoritmos seguros y verificar la firma (CWE-345).
+    metadata: {cwe: CWE-345, owasp: "A07:2021"}
+    pattern-either:
+      - patterns:
+          - pattern: jwt.decode(...)
+          - pattern-not: jwt.decode(..., algorithms=$ALGS, ...)
+      - pattern: 'jwt.decode(..., algorithms=[..., "none", ...], ...)'
+      - pattern: 'jwt.decode(..., options={..., "verify_signature": False, ...}, ...)'
+
+  - id: fleetsec-pii-en-log
+    languages: [python]
+    severity: ERROR
+    message: Dato personal o secreto enviado al log (CWE-359, Ley 1581). Registrar el id interno.
+    metadata: {cwe: CWE-359, owasp: "A09:2021"}
+    patterns:
+      - pattern-either:
+          - pattern: $LOG.$LEVEL(..., $OBJ.$FIELD, ...)
+          - pattern: $LOG.$LEVEL(..., $OBJ["$FIELD"], ...)
+          - pattern: $LOG.$LEVEL(f"...{$OBJ.$FIELD}...", ...)
+      - metavariable-regex:
+          metavariable: $LOG
+          regex: ^(log|logger|logging)$
+      - metavariable-regex:
+          metavariable: $LEVEL
+          regex: ^(debug|info|warning|error|exception|critical)$
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: ^(email|document|password|password_hash|phone|access_token)$
