@@ -31,7 +31,7 @@ jobs:
     steps:
       - name: Validar entradas
         run: |
-          [[ "$BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ && "$BRANCH" != main ]] || { echo "Rama invalida"; exit 1; }
+          [[ "$BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ && ! "$BRANCH" =~ ^(main|staging|dev)$ ]] || { echo "Rama invalida"; exit 1; }
           [ "${#REASON}" -ge 20 ] || { echo "Explica la razon (20 caracteres o mas)"; exit 1; }
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {ref: "${{ inputs.branch }}"}
