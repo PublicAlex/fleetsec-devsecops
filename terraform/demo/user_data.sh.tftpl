@@ -16,6 +16,7 @@ cat > /usr/local/bin/run-app <<'SCRIPT'
 set -euo pipefail
 umask 077
 printf 'JWT_SECRET=%s\n' "$(aws secretsmanager get-secret-value --region ${region} --secret-id ${secret_id} --query SecretString --output text)" > /run/app.env
+echo 'TRUST_PROXY=1' >> /run/app.env
 docker rm -f app 2>/dev/null || true
 exec docker run --name app --env-file /run/app.env -p ${port}:${port} \
   --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
