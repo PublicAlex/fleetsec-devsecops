@@ -54,6 +54,11 @@ def evaluate(plan):
     checks[f"GuardDuty: activo con S3 y Malware Protection en {len(detectors)} regiones"] = len(detectors) >= 17 and all(
         d["enable"] and {(r, "S3_DATA_EVENTS"), (r, "EBS_MALWARE_PROTECTION")} <= features for r, d in detectors.items())
 
+    patterns = [json.loads(r["event_pattern"])["detail"] for r in get("aws_cloudwatch_event_rule").values()]
+    checks["GuardDuty: avisa HIGH y accesos con credenciales IAM en cada region"] = len(patterns) == len(detectors) and all(
+        {"severity": [{"numeric": [">=", 7]}]} in d.get("$or", []) and
+        {"type": [{"prefix": "UnauthorizedAccess:IAMUser/"}]} in d.get("$or", []) for d in patterns)
+
     checks["CloudFront: politica de cabeceras de seguridad"] = bool(get("aws_cloudfront_distribution")) and all(
         d["default_cache_behavior"][0]["response_headers_policy_id"] for d in get("aws_cloudfront_distribution").values())
 

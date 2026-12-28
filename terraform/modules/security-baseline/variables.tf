@@ -114,3 +114,9 @@ variable "guardduty_regions" {
     "ap-south-1", "ap-northeast-1", "ap-northeast-2", "ap-northeast-3", "ap-southeast-1", "ap-southeast-2",
   ]
 }
+
+variable "threat_intel_ips" {
+  description = "IPs maliciosas que se cargan como Threat Intel Set de GuardDuty."
+  type        = list(string)
+  default     = []
+}

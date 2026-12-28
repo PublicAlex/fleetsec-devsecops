@@ -244,17 +244,44 @@ resource "aws_guardduty_detector_feature" "this" {
   status      = "ENABLED"
 }
 
+# IOCs propios. GuardDuty acepta un archivo de texto con una IP por linea, en la misma region del detector.
+resource "aws_s3_object" "threat_intel" {
+  #checkov:skip=CKV_AWS_186:Lista publica de IOCs - el bucket ya cifra con SSE-S3 (2026-12-28, PublicAlex)
+  count = length(var.threat_intel_ips) > 0 ? 1 : 0
+
+  bucket       = aws_s3_bucket.this["access"].id
+  key          = "threat-intel/fleetsec-threat-intel.txt"
+  content      = "${join("\n", var.threat_intel_ips)}\n"
+  content_type = "text/plain"
+}
+
+resource "aws_guardduty_threatintelset" "this" {
+  count = length(var.threat_intel_ips) > 0 ? 1 : 0
+
+  name        = "${var.name}-iocs"
+  detector_id = aws_guardduty_detector.this[var.region].id
+  format      = "TXT"
+  location    = "https://s3.amazonaws.com/${aws_s3_object.threat_intel[0].bucket}/${aws_s3_object.threat_intel[0].key}"
+  activate    = true
+}
+
 # EventBridge solo entrega a SNS en su propia region: las demas reenvian al bus central.
 resource "aws_cloudwatch_event_rule" "guardduty_high" {
   for_each = var.guardduty_regions
 
   region      = each.key
   name        = "${var.name}-guardduty-high"
-  description = "Hallazgos GuardDuty con severidad HIGH o superior"
+  description = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
+  # ConsoleLoginSuccess.B es MEDIUM: solo con HIGH, el breach se conoce 2 horas despues (incident-response/rca.md).
   event_pattern = jsonencode({
     source      = ["aws.guardduty"]
     detail-type = ["GuardDuty Finding"]
-    detail      = { severity = [{ numeric = [">=", 7] }] }
+    detail = {
+      "$or" = [
+        { severity = [{ numeric = [">=", 7] }] },
+        { type = [{ prefix = "UnauthorizedAccess:IAMUser/" }] },
+      ]
+    }
   })
 }
 

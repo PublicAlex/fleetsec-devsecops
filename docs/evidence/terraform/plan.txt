@@ -1,25 +1,25 @@
-module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.events: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.events: Read complete after 0s [id=3514303636]
-module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Read complete after 0s [id=76086537]
-module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Reading...
 module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Read complete after 0s [id=1118853403]
+module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Read complete after 0s [id=76086537]
+module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Read complete after 0s [id=3168893271]
 module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Read complete after 0s [id=1577230968]
 module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Read complete after 0s [id=2480448274]
-module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Read complete after 0s [id=3168893271]
 module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Read complete after 0s [id=1027923384]
 module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Read complete after 0s [id=1027923384]
 module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Read complete after 0s [id=2209544643]
+module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Read complete after 0s [id=1118853403]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -632,16 +632,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ap-northeast-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -669,16 +680,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ap-northeast-2"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -706,16 +728,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ap-northeast-3"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -743,16 +776,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ap-south-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -780,16 +824,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ap-southeast-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -817,16 +872,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ap-southeast-2"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -854,16 +920,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["ca-central-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -891,16 +968,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["eu-central-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -928,16 +1016,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["eu-north-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -965,16 +1064,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["eu-west-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1002,16 +1112,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["eu-west-2"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1039,16 +1160,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["eu-west-3"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1076,16 +1208,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["sa-east-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1113,16 +1256,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["us-east-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1150,16 +1304,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["us-east-2"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1187,16 +1352,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["us-west-1"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -1224,16 +1400,27 @@ Terraform will perform the following actions:
   # module.security_baseline.aws_cloudwatch_event_rule.guardduty_high["us-west-2"] will be created
   + resource "aws_cloudwatch_event_rule" "guardduty_high" {
       + arn            = (known after apply)
-      + description    = "Hallazgos GuardDuty con severidad HIGH o superior"
+      + description    = "GuardDuty: severidad HIGH o superior y credenciales IAM usadas desde fuera"
       + event_bus_name = "default"
       + event_pattern  = jsonencode(
             {
               + detail      = {
-                  + severity = [
+                  + "$or" = [
                       + {
-                          + numeric = [
-                              + ">=",
-                              + 7,
+                          + severity = [
+                              + {
+                                  + numeric = [
+                                      + ">=",
+                                      + 7,
+                                    ]
+                                },
+                            ]
+                        },
+                      + {
+                          + type = [
+                              + {
+                                  + prefix = "UnauthorizedAccess:IAMUser/"
+                                },
                             ]
                         },
                     ]
@@ -2899,6 +3086,24 @@ Terraform will perform the following actions:
       + additional_configuration (known after apply)
     }
 
+  # module.security_baseline.aws_guardduty_threatintelset.this[0] will be created
+  + resource "aws_guardduty_threatintelset" "this" {
+      + activate            = true
+      + arn                 = (known after apply)
+      + detector_id         = (known after apply)
+      + format              = "TXT"
+      + id                  = (known after apply)
+      + location            = (known after apply)
+      + name                = "fleetsec-prod-iocs"
+      + region              = "us-east-1"
+      + tags_all            = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + threat_intel_set_id = (known after apply)
+    }
+
   # module.security_baseline.aws_iam_account_password_policy.this will be created
   + resource "aws_iam_account_password_policy" "this" {
       + allow_users_to_change_password = true
@@ -4375,6 +4580,41 @@ Terraform will perform the following actions:
         }
     }
 
+  # module.security_baseline.aws_s3_object.threat_intel[0] will be created
+  + resource "aws_s3_object" "threat_intel" {
+      + acl                                   = (known after apply)
+      + arn                                   = (known after apply)
+      + bucket                                = (known after apply)
+      + bucket_key_enabled                    = (known after apply)
+      + checksum_crc32                        = (known after apply)
+      + checksum_crc32c                       = (known after apply)
+      + checksum_crc64nvme                    = (known after apply)
+      + checksum_sha1                         = (known after apply)
+      + checksum_sha256                       = (known after apply)
+      + content                               = <<-EOT
+            185.220.101.22
+        EOT
+      + content_type                          = "text/plain"
+      + etag                                  = (known after apply)
+      + force_destroy                         = false
+      + id                                    = (known after apply)
+      + key                                   = "threat-intel/fleetsec-threat-intel.txt"
+      + kms_key_id                            = (known after apply)
+      + object_lock_event_hold                = (known after apply)
+      + object_lock_event_hold_duration_days  = (known after apply)
+      + object_lock_event_hold_duration_years = (known after apply)
+      + object_lock_retain_until_date         = (known after apply)
+      + region                                = "us-east-1"
+      + server_side_encryption                = (known after apply)
+      + storage_class                         = (known after apply)
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + version_id                            = (known after apply)
+    }
+
   # module.security_baseline.aws_secretsmanager_secret_rotation.rds will be created
   + resource "aws_secretsmanager_secret_rotation" "rds" {
       + id                 = (known after apply)
@@ -5491,4 +5731,7 @@ Terraform will perform the following actions:
         }
     }
 
-Plan: 228 to add, 0 to change, 0 to destroy.
+Plan: 230 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+

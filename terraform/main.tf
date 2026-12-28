@@ -21,4 +21,6 @@ module "security_baseline" {
   region      = var.region
   azs         = var.azs
   environment = var.environment
+
+  threat_intel_ips = compact(split("\n", file("${path.root}/../incident-response/threat-intel/fleetsec-threat-intel.txt")))
 }

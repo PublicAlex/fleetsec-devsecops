@@ -6,6 +6,7 @@ PASS S3: SSE-KMS en data y logs; SSE-S3 en access
 PASS S3: Object Lock COMPLIANCE en logs, maximo 30 dias
 PASS Config: entrega en un bucket sin Object Lock
 PASS GuardDuty: activo con S3 y Malware Protection en 17 regiones
+PASS GuardDuty: avisa HIGH y accesos con credenciales IAM en cada region
 PASS CloudFront: politica de cabeceras de seguridad
 PASS SG: ninguna entrada abierta a internet
 PASS KMS: rotacion anual en todas las CMK
