@@ -1,0 +1,20 @@
+PASS contencion: 12 bloques ejecutados sin errores
+PASS claves de acceso inactivas
+PASS contrasena de consola eliminada
+PASS usuario con AWSDenyAll y sin AdministratorAccess
+PASS sesiones del rol revocadas
+PASS instancia sin rol
+PASS instancia solo en el SG de cuarentena, sin reglas
+PASS NACL bloquea la IP en ambos sentidos
+PASS solo se retiro la definicion maliciosa
+PASS bucket de evidencia COMPLIANCE 30 dias
+PASS logs del dia y manifiesto SHA-256 guardados
+PASS snapshot etiquetado con el caso
+PASS rollback: 4 bloques ejecutados sin errores
+PASS SG originales restaurados
+PASS NACL sin reglas del caso
+PASS rol de instancia restaurado y sin denegacion
+PASS claves activas de nuevo
+PASS el rollback no devuelve los privilegios del atacante
+PASS sintaxis valida en 29 comandos no simulados
+19/19 comprobaciones correctas
