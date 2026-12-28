@@ -1,0 +1,17 @@
+[extend]
+useDefault = true
+
+# Supresiones: razon, fecha y responsable. Exigen que coincidan ruta y valor exacto.
+[[allowlists]]
+description = "Identificador de regla de AWS Config, no es un secreto (2026-12-28, PublicAlex)"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^terraform/(demo/baseline|modules/security-baseline/monitoring)\.tf$''']
+regexes = ['''iam-password-policy\s*=\s*"IAM_PASSWORD_POLICY"''']
+
+[[allowlists]]
+description = "Contrasena ficticia de las pruebas automaticas (2026-12-28, PublicAlex)"
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/conftest\.py$''']
+regexes = ['''PASSWORD = "clave-de-prueba-123"''']
