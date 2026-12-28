@@ -10,12 +10,13 @@ import sys
 import time
 
 LABEL = "ci/errores"
+ESCAPES = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|[\x00-\x08\x0b-\x1f\x7f]")
 FINDING = re.compile(r"BLOQUEA .+|Check: CKV\w+.+|FAILED for resource: .+|FAILED tests/.+|leaks found: .+")
 
 
 def findings(log, limit=15):
     """Lineas utiles del log, sin repetir. Sin acentos graves: el texto va dentro de un bloque de codigo."""
-    found = dict.fromkeys(m[0].replace("`", "'").strip()[:200] for line in log.splitlines() if (m := FINDING.search(line)))
+    found = dict.fromkeys(m[0].replace("`", "'").strip()[:200] for line in ESCAPES.sub("", log.replace("\r\n", "\n")).split("\n") if (m := FINDING.search(line)))
     return list(found)[:limit]
 
 
@@ -31,10 +32,10 @@ def gh(*args):
 
 
 def job_log(repo, job_id, attempts=6, wait=5):
-    """GitHub tarda unos segundos en publicar el log de una etapa recien terminada. Sin log, se avisa igual."""
+    """El log puede tardar unos segundos en estar disponible. Sin log, se avisa igual."""
     for attempt in range(attempts):
         try:
-            return gh("api", f"repos/{repo}/actions/jobs/{job_id}/logs")
+            return gh("api", "--allow-escape-sequences", f"repos/{repo}/actions/jobs/{job_id}/logs")
         except subprocess.CalledProcessError as error:
             print(f"log {job_id} no disponible: {error.stderr.strip()}")
             if attempt < attempts - 1:
