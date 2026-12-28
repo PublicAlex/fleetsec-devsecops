@@ -7,7 +7,7 @@ from pathlib import Path
 @dataclass(frozen=True)
 class Settings:
     jwt_secret: str = field(repr=False)
-    db_path: str = "/tmp/fleetsec.db"  # nosec B108 - tmpfs del contenedor
+    db_path: str = "/tmp/fleetsec.db"  # tmpfs del contenedor
     reports_dir: Path = Path(__file__).parent / "reports"
     fetch_allowed_hosts: frozenset[str] = frozenset()
     trust_proxy: bool = False

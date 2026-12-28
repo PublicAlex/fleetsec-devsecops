@@ -2,7 +2,7 @@ import logging
 import sqlite3
 import time
 from typing import Annotated
-from xml.etree.ElementTree import ParseError  # nosec B405 - solo la excepcion; el parser es defusedxml
+from xml.etree.ElementTree import ParseError  # solo la excepcion; el parser es defusedxml
 
 import httpx
 import jwt
@@ -25,8 +25,9 @@ MAX_FETCH = 1024 * 1024
 router = APIRouter()
 bearer = HTTPBearer(auto_error=False)
 DUMMY_HASH = hash_password("usuario-inexistente")
-Email = Annotated[str, Field(max_length=254, pattern=r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$")]
-Plate = Annotated[str, Field(pattern=r"^[A-Z]{3}[0-9]{2}[0-9A-Z]$")]
+Email = Annotated[str, Field(max_length=254, pattern=r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$",
+                             examples=["conductor@fleetsec.example"])]
+Plate = Annotated[str, Field(pattern=r"^[A-Z]{3}[0-9]{2}[0-9A-Z]$", examples=["ABC123"])]
 
 
 class StrictModel(BaseModel):
@@ -37,8 +38,8 @@ class StrictModel(BaseModel):
 class Register(StrictModel):
     email: Email
     name: str = Field(min_length=1, max_length=100)
-    document: str = Field(pattern=r"^[0-9]{6,10}$")
-    password: str = Field(min_length=12, max_length=128)
+    document: str = Field(pattern=r"^[0-9]{6,10}$", examples=["1000000000"])
+    password: str = Field(min_length=12, max_length=128, examples=["frase larga de ejemplo"])
 
 
 class Login(StrictModel):
@@ -48,7 +49,7 @@ class Login(StrictModel):
 
 class Token(BaseModel):
     access_token: str
-    token_type: str = "bearer"  # nosec B105
+    token_type: str = "bearer"
 
 
 class User(BaseModel):
@@ -70,7 +71,7 @@ class Vehicle(BaseModel):
 
 
 class FetchIn(StrictModel):
-    url: str = Field(max_length=2000)
+    url: str = Field(max_length=2000, examples=["https://api.proveedor.example/"])
 
 
 def client_ip(request: Request) -> str:
@@ -207,7 +208,7 @@ def import_telemetry(user: CurrentUser, db: Db, body: Annotated[bytes, Depends(x
 
 
 @router.get("/reports", response_class=PlainTextResponse)
-def read_report(request: Request, user: CurrentUser, file: Annotated[str, Query(max_length=100)]):
+def read_report(request: Request, user: CurrentUser, file: Annotated[str, Query(max_length=100, examples=["resumen-semanal.txt"])]):
     """V-06: se resuelve la ruta real y debe quedar dentro del directorio de reportes."""
     base = request.app.state.settings.reports_dir.resolve()
     try:
