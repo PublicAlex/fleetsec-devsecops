@@ -1,3 +1,6 @@
+import subprocess
+
+from scripts import notify
 from scripts.notify import body, findings
 
 
@@ -14,3 +17,17 @@ def test_un_log_no_puede_salir_del_bloque_de_codigo():
 def test_aviso_incluye_etapa_y_enlace():
     text = body("dev", "abc1234", "alguien", "https://example.test/run", {"sast": ["BLOQUEA x"], "tests": []})
     assert "### sast" in text and "BLOQUEA x" in text and "ver el log" in text and "https://example.test/run" in text
+
+
+def test_espera_el_log_y_avisa_aunque_no_llegue(monkeypatch):
+    answers = [subprocess.CalledProcessError(1, "gh", stderr="404"), "BLOQUEA x"]
+
+    def gh(*_):
+        answer = answers.pop(0) if answers else subprocess.CalledProcessError(1, "gh", stderr="404")
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(notify, "gh", gh)
+    assert notify.job_log("r", 1, wait=0) == "BLOQUEA x"
+    assert notify.job_log("r", 1, attempts=2, wait=0) == ""
