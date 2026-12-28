@@ -1,0 +1,3 @@
+aws_profile = "fleetsec"
+alert_email = "tu-correo@example.com"
+# app_image_tar = "../../dist/app.tar.gz"

@@ -1,0 +1,38 @@
+#!/bin/bash
+set -euo pipefail
+export AWS_DEFAULT_REGION=${region}
+
+dnf install -y docker
+systemctl enable --now docker
+
+aws s3 cp "${image_uri}" /var/tmp/app.tar.gz
+echo "${image_hash}  /var/tmp/app.tar.gz" | sha256sum -c -
+docker load -i /var/tmp/app.tar.gz | sed -n 's/^Loaded image: //p' > /etc/app-image
+rm /var/tmp/app.tar.gz
+
+# El secreto se lee en cada arranque y solo existe en tmpfs (/run).
+cat > /usr/local/bin/run-app <<'SCRIPT'
+#!/bin/bash
+set -euo pipefail
+umask 077
+printf 'JWT_SECRET=%s\n' "$(aws secretsmanager get-secret-value --region ${region} --secret-id ${secret_id} --query SecretString --output text)" > /run/app.env
+docker rm -f app 2>/dev/null || true
+exec docker run --name app --env-file /run/app.env -p ${port}:${port} \
+  --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+  --log-driver awslogs --log-opt awslogs-region=${region} --log-opt awslogs-group=${log_group} --log-opt awslogs-stream=app \
+  "$(cat /etc/app-image)"
+SCRIPT
+chmod 755 /usr/local/bin/run-app
+
+cat > /etc/systemd/system/app.service <<'UNIT'
+[Unit]
+Requires=docker.service
+After=docker.service network-online.target
+[Service]
+ExecStart=/usr/local/bin/run-app
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl enable --now app
