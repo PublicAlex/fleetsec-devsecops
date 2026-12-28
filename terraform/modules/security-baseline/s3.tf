@@ -10,7 +10,7 @@ locals {
   buckets = {
     data = { name = "${var.name}-data-${var.account_id}", kms = "s3" }
     logs = { name = "${var.name}-logs-${var.account_id}", kms = "logs" }
-    # Los access logs de S3 y ALB no admiten destino con SSE-KMS (CMK) ni Object Lock: van aparte con SSE-S3.
+    # Destino de access logs de S3/ALB (no admiten CMK ni Object Lock) y de AWS Config (no admite retencion por defecto).
     access = { name = "${var.name}-access-${var.account_id}", kms = null }
   }
 }
@@ -88,7 +88,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
 
 # COMPLIANCE: ni siquiera root puede borrar los logs antes de que venza la retencion.
 resource "aws_s3_bucket_object_lock_configuration" "logs" {
-  bucket = aws_s3_bucket.this["logs"].id
+  bucket = aws_s3_bucket.this["logs"].bucket
   rule {
     default_retention {
       mode = "COMPLIANCE"
@@ -131,7 +131,7 @@ data "aws_iam_policy_document" "bucket" {
       resources = [aws_s3_bucket.this["logs"].arn]
       principals {
         type        = "Service"
-        identifiers = ["cloudtrail.amazonaws.com", "config.amazonaws.com", "delivery.logs.amazonaws.com"]
+        identifiers = ["cloudtrail.amazonaws.com", "delivery.logs.amazonaws.com"]
       }
       condition {
         test     = "StringEquals"
@@ -149,7 +149,7 @@ data "aws_iam_policy_document" "bucket" {
       resources = ["${aws_s3_bucket.this["logs"].arn}/*"]
       principals {
         type        = "Service"
-        identifiers = ["cloudtrail.amazonaws.com", "config.amazonaws.com", "delivery.logs.amazonaws.com"]
+        identifiers = ["cloudtrail.amazonaws.com", "delivery.logs.amazonaws.com"]
       }
       condition {
         test     = "StringEquals"

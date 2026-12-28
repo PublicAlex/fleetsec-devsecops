@@ -45,6 +45,10 @@ def evaluate(plan):
         r["default_retention"][0]["mode"] == "COMPLIANCE" and r["default_retention"][0]["days"] <= 30
         for o in get("aws_s3_bucket_object_lock_configuration").values() for r in o["rule"])
 
+    locked = {o["bucket"] for o in get("aws_s3_bucket_object_lock_configuration").values()}
+    delivery = {c["s3_bucket_name"] for c in get("aws_config_delivery_channel").values()}
+    checks["Config: entrega en un bucket sin Object Lock"] = bool(delivery) and not delivery & locked
+
     detectors = get("aws_guardduty_detector")
     features = {(f["region"], f["name"]) for f in get("aws_guardduty_detector_feature").values() if f["status"] == "ENABLED"}
     checks[f"GuardDuty: activo con S3 y Malware Protection en {len(detectors)} regiones"] = len(detectors) >= 17 and all(

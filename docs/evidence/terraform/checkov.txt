@@ -1,4 +1,5 @@
 
+
        _               _
    ___| |__   ___  ___| | _______   __
   / __| '_ \ / _ \/ __| |/ / _ \ \ / /
@@ -6,6 +7,9 @@
   \___|_| |_|\___|\___|_|\_\___/ \_/
 
 By Prisma Cloud | version: 3.4.18 
+Update available 3.4.18 -> 3.4.19
+Run pip3 install -U checkov to update 
+
 
 terraform scan results:
 
@@ -544,107 +548,107 @@ Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS Ad
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
 	PASSED for resource: module.security_baseline.aws_iam_role_policy.config
-	File: /modules/security-baseline/monitoring.tf:167-171
+	File: /modules/security-baseline/monitoring.tf:163-167
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
 	PASSED for resource: module.security_baseline.aws_iam_role_policy.config
-	File: /modules/security-baseline/monitoring.tf:167-171
+	File: /modules/security-baseline/monitoring.tf:163-167
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_106: "Ensure EBS default encryption is enabled"
 	PASSED for resource: module.security_baseline.aws_ebs_encryption_by_default.this
-	File: /modules/security-baseline/monitoring.tf:225-227
+	File: /modules/security-baseline/monitoring.tf:221-223
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_61: "Ensure AWS IAM policy does not allow assume role permission across all services"
 	PASSED for resource: module.security_baseline.aws_iam_role.events
-	File: /modules/security-baseline/monitoring.tf:269-272
+	File: /modules/security-baseline/monitoring.tf:265-268
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_274: "Disallow IAM roles, users, and groups from using the AWS AdministratorAccess policy"
 	PASSED for resource: module.security_baseline.aws_iam_role.events
-	File: /modules/security-baseline/monitoring.tf:269-272
+	File: /modules/security-baseline/monitoring.tf:265-268
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_393: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order on IAM role"
 	PASSED for resource: module.security_baseline.aws_iam_role.events
-	File: /modules/security-baseline/monitoring.tf:269-272
+	File: /modules/security-baseline/monitoring.tf:265-268
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_60: "Ensure IAM role allows only specific services or principals to assume it"
 	PASSED for resource: module.security_baseline.aws_iam_role.events
-	File: /modules/security-baseline/monitoring.tf:269-272
+	File: /modules/security-baseline/monitoring.tf:265-268
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
 	PASSED for resource: module.security_baseline.aws_iam_role_policy.events
-	File: /modules/security-baseline/monitoring.tf:281-285
+	File: /modules/security-baseline/monitoring.tf:277-281
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
 	PASSED for resource: module.security_baseline.aws_iam_role_policy.events
-	File: /modules/security-baseline/monitoring.tf:281-285
+	File: /modules/security-baseline/monitoring.tf:277-281
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-2"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-3"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ap-south-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ap-southeast-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ap-southeast-2"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["ca-central-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["eu-central-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["eu-north-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-2"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-3"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["sa-east-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["us-east-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["us-east-2"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["us-west-1"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_238: "Ensure that GuardDuty detector is enabled"
 	PASSED for resource: module.security_baseline.aws_guardduty_detector.this["us-west-2"]
-	File: /modules/security-baseline/monitoring.tf:231-238
+	File: /modules/security-baseline/monitoring.tf:227-234
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.alerts
@@ -768,83 +772,83 @@ Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_49: "Ensure no IAM policies documents allow "*" as a statement's actions"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_1: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_108: "Ensure IAM policies does not allow data exfiltration"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_111: "Ensure IAM policies does not allow write access without constraints"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_358: "Ensure AWS GitHub Actions OIDC authorization policies only allow safe claims and claim order"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_283: "Ensure no IAM policies documents allow ALL or any AWS principal permissions to the resource"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_109: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_110: "Ensure IAM policies does not allow privilege escalation"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_356: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_107: "Ensure IAM policies does not allow credentials exposure"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 	Calling File: /main.tf:16-24
 Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
 	PASSED for resource: module.security_baseline.aws_subnet.this
@@ -1424,7 +1428,7 @@ Check: CKV_AWS_338: "Ensure CloudWatch log groups retains logs for at least 1 ye
 	Calling File: /main.tf:16-24
 Check: CKV2_AWS_48: "Ensure AWS Config must record all possible resources"
 	PASSED for resource: module.security_baseline.aws_config_configuration_recorder.this
-	File: /modules/security-baseline/monitoring.tf:173-180
+	File: /modules/security-baseline/monitoring.tf:169-176
 Check: CKV2_AWS_46: "Ensure AWS CloudFront Distribution with S3 have Origin Access set to enabled"
 	PASSED for resource: module.security_baseline.aws_cloudfront_distribution.this
 	File: /modules/security-baseline/edge.tf:44-89
@@ -1434,6 +1438,15 @@ Check: CKV2_AWS_31: "Ensure WAF2 has a Logging Configuration"
 Check: CKV2_AWS_31: "Ensure WAF2 has a Logging Configuration"
 	PASSED for resource: module.security_baseline.aws_wafv2_web_acl.this["cloudfront"]
 	File: /modules/security-baseline/waf.tf:20-152
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
+	File: /modules/security-baseline/s3.tf:18-32
 Check: CKV2_AWS_72: "Ensure AWS CloudFront origin protocol policy enforces HTTPS-only"
 	PASSED for resource: module.security_baseline.aws_cloudfront_distribution.this
 	File: /modules/security-baseline/edge.tf:44-89
@@ -1449,18 +1462,18 @@ Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
 Check: CKV2_AWS_35: "AWS NAT Gateways should be utilized for the default route"
 	PASSED for resource: module.security_baseline.aws_route_table.this["public"]
 	File: /modules/security-baseline/network.tf:46-51
-Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
 	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
 	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
 	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
 	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
 	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
 	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_30: "Ensure Postgres RDS as aws_db_instance has Query Logging enabled"
-	PASSED for resource: module.security_baseline.aws_db_instance.this
-	File: /modules/security-baseline/rds.tf:50-87
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	PASSED for resource: module.security_baseline.aws_vpc.this
+	File: /modules/security-baseline/network.tf:18-23
 Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
 	PASSED for resource: module.security_baseline.aws_iam_role.flow_logs
 	File: /modules/security-baseline/iam.tf:31-34
@@ -1481,7 +1494,7 @@ Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
 	File: /modules/security-baseline/monitoring.tf:147-150
 Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
 	PASSED for resource: module.security_baseline.aws_iam_role.events
-	File: /modules/security-baseline/monitoring.tf:269-272
+	File: /modules/security-baseline/monitoring.tf:265-268
 Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
 	PASSED for resource: module.security_baseline.aws_iam_role.rds_monitoring
 	File: /modules/security-baseline/rds.tf:40-43
@@ -1494,21 +1507,66 @@ Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
 Check: CKV2_AWS_56: "Ensure AWS Managed IAMFullAccess IAM policy is not used."
 	PASSED for resource: module.security_baseline.aws_iam_role.task["telemetry-api"]
 	File: /modules/security-baseline/iam.tf:108-113
+Check: CKV2_AWS_30: "Ensure Postgres RDS as aws_db_instance has Query Logging enabled"
+	PASSED for resource: module.security_baseline.aws_db_instance.this
+	File: /modules/security-baseline/rds.tf:50-87
+Check: CKV2_AWS_10: "Ensure CloudTrail trails are integrated with CloudWatch Logs"
+	PASSED for resource: module.security_baseline.aws_cloudtrail.this
+	File: /modules/security-baseline/monitoring.tf:76-99
 Check: CKV2_AWS_60: "Ensure RDS instance with copy tags to snapshots is enabled"
 	PASSED for resource: module.security_baseline.aws_db_instance.this
 	File: /modules/security-baseline/rds.tf:50-87
 Check: CKV2_AWS_42: "Ensure AWS CloudFront distribution uses custom SSL certificate"
 	PASSED for resource: module.security_baseline.aws_cloudfront_distribution.this
 	File: /modules/security-baseline/edge.tf:44-89
+Check: CKV2_AWS_45: "Ensure AWS Config recorder is enabled to record all supported resources"
+	PASSED for resource: module.security_baseline.aws_config_configuration_recorder_status.this
+	File: /modules/security-baseline/monitoring.tf:186-190
 Check: CKV2_AWS_20: "Ensure that ALB redirects HTTP requests into HTTPS ones"
 	PASSED for resource: module.security_baseline.aws_lb.this
 	File: /modules/security-baseline/edge.tf:1-17
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
+	File: /modules/security-baseline/s3.tf:18-32
 Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
 	PASSED for resource: module.security_baseline.aws_vpc.this
 	File: /modules/security-baseline/network.tf:18-23
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_103: "Ensure that load balancer is using at least TLS 1.2"
+	PASSED for resource: module.security_baseline.aws_lb_listener.https
+	File: /modules/security-baseline/edge.tf:32-42
 Check: CKV2_AWS_54: "Ensure AWS CloudFront distribution is using secure SSL protocols for HTTPS communication"
 	PASSED for resource: module.security_baseline.aws_cloudfront_distribution.this
 	File: /modules/security-baseline/edge.tf:44-89
+Check: CKV2_AWS_74: "Ensure AWS Load Balancers use strong ciphers"
+	PASSED for resource: module.security_baseline.aws_lb_listener.https
+	File: /modules/security-baseline/edge.tf:32-42
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.security_baseline.aws_route_table.this["app"]
+	File: /modules/security-baseline/network.tf:46-51
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.security_baseline.aws_route.public_internet
+	File: /modules/security-baseline/network.tf:53-57
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.security_baseline.aws_route_table.this["data"]
+	File: /modules/security-baseline/network.tf:46-51
+Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
+	PASSED for resource: module.security_baseline.aws_route_table.this["public"]
+	File: /modules/security-baseline/network.tf:46-51
 Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.assume
 	File: /modules/security-baseline/iam.tf:14-29
@@ -1535,31 +1593,16 @@ Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
 	File: /modules/security-baseline/monitoring.tf:63-68
 Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.config
-	File: /modules/security-baseline/monitoring.tf:152-165
+	File: /modules/security-baseline/monitoring.tf:152-161
 Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.events
-	File: /modules/security-baseline/monitoring.tf:274-279
+	File: /modules/security-baseline/monitoring.tf:270-275
 Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.rds_monitoring_assume
 	File: /modules/security-baseline/rds.tf:30-38
 Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
 	PASSED for resource: module.security_baseline.aws_iam_policy_document.bucket
 	File: /modules/security-baseline/s3.tf:107-192
-Check: CKV2_AWS_74: "Ensure AWS Load Balancers use strong ciphers"
-	PASSED for resource: module.security_baseline.aws_lb_listener.https
-	File: /modules/security-baseline/edge.tf:32-42
-Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
-	PASSED for resource: module.security_baseline.aws_route_table.this["app"]
-	File: /modules/security-baseline/network.tf:46-51
-Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
-	PASSED for resource: module.security_baseline.aws_route.public_internet
-	File: /modules/security-baseline/network.tf:53-57
-Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
-	PASSED for resource: module.security_baseline.aws_route_table.this["data"]
-	File: /modules/security-baseline/network.tf:46-51
-Check: CKV2_AWS_44: "Ensure AWS route table with VPC peering does not contain routes overly permissive to all traffic"
-	PASSED for resource: module.security_baseline.aws_route_table.this["public"]
-	File: /modules/security-baseline/network.tf:46-51
 Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
 	PASSED for resource: module.security_baseline.aws_kms_key.this["ecs"]
 	File: /modules/security-baseline/kms.tf:70-78
@@ -1572,57 +1615,18 @@ Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
 Check: CKV2_AWS_64: "Ensure KMS key Policy is defined"
 	PASSED for resource: module.security_baseline.aws_kms_key.this["s3"]
 	File: /modules/security-baseline/kms.tf:70-78
-Check: CKV2_AWS_10: "Ensure CloudTrail trails are integrated with CloudWatch Logs"
-	PASSED for resource: module.security_baseline.aws_cloudtrail.this
-	File: /modules/security-baseline/monitoring.tf:76-99
-Check: CKV2_AWS_45: "Ensure AWS Config recorder is enabled to record all supported resources"
-	PASSED for resource: module.security_baseline.aws_config_configuration_recorder_status.this
-	File: /modules/security-baseline/monitoring.tf:190-194
-Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_103: "Ensure that load balancer is using at least TLS 1.2"
-	PASSED for resource: module.security_baseline.aws_lb_listener.https
-	File: /modules/security-baseline/edge.tf:32-42
-Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
-	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
-	File: /modules/security-baseline/s3.tf:18-32
 Check: CKV2_AWS_28: "Ensure public facing ALB are protected by WAF"
 	PASSED for resource: module.security_baseline.aws_lb.this
 	File: /modules/security-baseline/edge.tf:1-17
-Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
-	PASSED for resource: module.security_baseline.aws_vpc.this
-	File: /modules/security-baseline/network.tf:18-23
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["access"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["data"]
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	PASSED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
+	File: /modules/security-baseline/s3.tf:18-32
 Check: CKV_AWS_86: "Ensure CloudFront distribution has Access Logging enabled"
 	SKIPPED for resource: module.security_baseline.aws_cloudfront_distribution.this
 	Suppress comment: El detalle de peticiones queda en los logs del WAF y del ALB (2026-12-28, PublicAlex)
@@ -1681,6 +1685,10 @@ Check: CKV2_AWS_32: "Ensure CloudFront distribution has a response headers polic
 	SKIPPED for resource: module.security_baseline.aws_cloudfront_distribution.this
 	Suppress comment: Usa la politica gestionada SecurityHeadersPolicy por ID; verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
 	File: /modules/security-baseline/edge.tf:44-89
+Check: CKV2_AWS_47: "Ensure AWS CloudFront attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability"
+	SKIPPED for resource: module.security_baseline.aws_cloudfront_distribution.this
+	Suppress comment: Falso positivo por bloque dynamic - KnownBadInputs en BLOCK verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/edge.tf:44-89
 Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
 	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["access"]
 	Suppress comment: No hay consumidores de eventos; la deteccion usa CloudTrail y GuardDuty (2026-12-28, PublicAlex)
@@ -1709,26 +1717,6 @@ Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource
 	SKIPPED for resource: module.security_baseline.aws_security_group.this["app"]
 	Suppress comment: Falso positivo por for_each; el SG app lo consumen los servicios ECS via output (2026-12-28, PublicAlex)
 	File: /modules/security-baseline/network.tf:100-113
-Check: CKV2_AWS_69: "Ensure AWS RDS database instance configured with encryption in transit"
-	SKIPPED for resource: module.security_baseline.aws_db_instance.this
-	Suppress comment: Falso positivo por bloque dynamic - rds.force_ssl=1 verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/rds.tf:50-87
-Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
-	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["access"]
-	Suppress comment: Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
-	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["data"]
-	Suppress comment: Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
-	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
-	Suppress comment: Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV2_AWS_47: "Ensure AWS CloudFront attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability"
-	SKIPPED for resource: module.security_baseline.aws_cloudfront_distribution.this
-	Suppress comment: Falso positivo por bloque dynamic - KnownBadInputs en BLOCK verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/edge.tf:44-89
 Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
 	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["data"]
 	Suppress comment: Solo data registra accesos; registrar los buckets de logs crearia un bucle (2026-12-28, PublicAlex)
@@ -1741,94 +1729,98 @@ Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
 	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
 	Suppress comment: Solo data registra accesos; registrar los buckets de logs crearia un bucle (2026-12-28, PublicAlex)
 	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["access"]
+	Suppress comment: Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["data"]
+	Suppress comment: Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
+	Suppress comment: Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-2"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-3"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-south-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-southeast-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-southeast-2"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ca-central-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-central-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-north-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-2"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-3"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["sa-east-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-east-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-east-2"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-west-1"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
+Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
+	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-west-2"]
+	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/monitoring.tf:227-234
 Check: CKV_AWS_378: "Ensure AWS Load Balancer doesn't use HTTP protocol"
 	SKIPPED for resource: module.security_baseline.aws_lb_target_group.app
 	Suppress comment: TLS termina en el ALB; el tramo interno va por subred privada (2026-12-28, PublicAlex)
 	File: /modules/security-baseline/edge.tf:19-30
+Check: CKV2_AWS_69: "Ensure AWS RDS database instance configured with encryption in transit"
+	SKIPPED for resource: module.security_baseline.aws_db_instance.this
+	Suppress comment: Falso positivo por bloque dynamic - rds.force_ssl=1 verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/rds.tf:50-87
 Check: CKV2_AWS_76: "Ensure AWS ALB attached WAFv2 WebACL is configured with AMR for Log4j Vulnerability"
 	SKIPPED for resource: module.security_baseline.aws_lb.this
 	Suppress comment: Falso positivo por bloque dynamic - KnownBadInputs en BLOCK verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
 	File: /modules/security-baseline/edge.tf:1-17
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-2"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-northeast-3"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-south-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-southeast-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ap-southeast-2"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["ca-central-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-central-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-north-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-2"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["eu-west-3"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["sa-east-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-east-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-east-2"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-west-1"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV2_AWS_3: "Ensure GuardDuty is enabled to specific org/region"
-	SKIPPED for resource: module.security_baseline.aws_guardduty_detector.this["us-west-2"]
-	Suppress comment: Falso positivo por for_each - un detector por region verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/monitoring.tf:231-238
-Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
-	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["access"]
-	Suppress comment: Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
-	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["data"]
-	Suppress comment: Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/s3.tf:18-32
-Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
-	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
-	Suppress comment: Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
-	File: /modules/security-baseline/s3.tf:18-32
 Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
 	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["access"]
 	Suppress comment: Falso positivo por for_each - cifrado en recurso aparte verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
@@ -1840,5 +1832,17 @@ Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypte
 Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
 	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
 	Suppress comment: Falso positivo por for_each - cifrado en recurso aparte verificado sobre el plan en scripts/check_plan.py (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["access"]
+	Suppress comment: Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["data"]
+	Suppress comment: Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
+	File: /modules/security-baseline/s3.tf:18-32
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	SKIPPED for resource: module.security_baseline.aws_s3_bucket.this["logs"]
+	Suppress comment: Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
 	File: /modules/security-baseline/s3.tf:18-32
 

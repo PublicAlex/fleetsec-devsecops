@@ -4,6 +4,7 @@ PASS RDS: TLS obligatorio y log_connections
 PASS RDS: Multi-AZ, cifrado, privado, backup >= 7 dias
 PASS S3: SSE-KMS en data y logs; SSE-S3 en access
 PASS S3: Object Lock COMPLIANCE en logs, maximo 30 dias
+PASS Config: entrega en un bucket sin Object Lock
 PASS GuardDuty: activo con S3 y Malware Protection en 17 regiones
 PASS CloudFront: politica de cabeceras de seguridad
 PASS SG: ninguna entrada abierta a internet

@@ -152,15 +152,11 @@ resource "aws_iam_role_policy_attachment" "config" {
 data "aws_iam_policy_document" "config" {
   statement {
     actions   = ["s3:PutObject"]
-    resources = ["${aws_s3_bucket.this["logs"].arn}/config/AWSLogs/${var.account_id}/*"]
+    resources = ["${aws_s3_bucket.this["access"].arn}/config/AWSLogs/${var.account_id}/*"]
   }
   statement {
     actions   = ["s3:GetBucketAcl", "s3:ListBucket"]
-    resources = [aws_s3_bucket.this["logs"].arn]
-  }
-  statement {
-    actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
-    resources = [aws_kms_key.this["logs"].arn]
+    resources = [aws_s3_bucket.this["access"].arn]
   }
 }
 
@@ -180,10 +176,10 @@ resource "aws_config_configuration_recorder" "this" {
 }
 
 resource "aws_config_delivery_channel" "this" {
+  # Config no admite buckets con retencion por defecto de Object Lock: entrega en "access".
   name           = var.name
-  s3_bucket_name = aws_s3_bucket.this["logs"].id
+  s3_bucket_name = aws_s3_bucket.this["access"].bucket
   s3_key_prefix  = "config"
-  s3_kms_key_arn = aws_kms_key.this["logs"].arn
   depends_on     = [aws_config_configuration_recorder.this]
 }
 

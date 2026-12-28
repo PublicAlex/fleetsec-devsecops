@@ -6,7 +6,7 @@ locals {
     rds  = []
     s3   = []
     ecs  = []
-    logs = ["cloudtrail.amazonaws.com", "delivery.logs.amazonaws.com", "config.amazonaws.com", "events.amazonaws.com", "cloudwatch.amazonaws.com"]
+    logs = ["cloudtrail.amazonaws.com", "delivery.logs.amazonaws.com", "events.amazonaws.com", "cloudwatch.amazonaws.com"]
   }
 }
 

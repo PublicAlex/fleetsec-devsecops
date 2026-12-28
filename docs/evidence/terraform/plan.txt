@@ -1,24 +1,24 @@
-module.security_baseline.data.aws_iam_policy_document.events: Reading...
-module.security_baseline.data.aws_iam_policy_document.events: Read complete after 0s [id=3514303636]
-module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Reading...
-module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.events: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.events: Read complete after 0s [id=3514303636]
+module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Read complete after 0s [id=2460375845]
 module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Read complete after 0s [id=76086537]
+module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Read complete after 0s [id=1118853403]
 module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Read complete after 0s [id=1577230968]
 module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Read complete after 0s [id=2480448274]
 module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Read complete after 0s [id=3168893271]
-module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Read complete after 0s [id=2460375845]
 module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Read complete after 0s [id=1041264957]
 module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Read complete after 0s [id=1027923384]
+module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Read complete after 0s [id=2209544643]
 
 Terraform used the selected providers to generate the following execution
@@ -225,7 +225,6 @@ Terraform will perform the following actions:
           + principals {
               + identifiers = [
                   + "cloudtrail.amazonaws.com",
-                  + "config.amazonaws.com",
                   + "delivery.logs.amazonaws.com",
                 ]
               + type        = "Service"
@@ -251,7 +250,6 @@ Terraform will perform the following actions:
           + principals {
               + identifiers = [
                   + "cloudtrail.amazonaws.com",
-                  + "config.amazonaws.com",
                   + "delivery.logs.amazonaws.com",
                 ]
               + type        = "Service"
@@ -278,15 +276,6 @@ Terraform will perform the following actions:
           + actions   = [
               + "s3:GetBucketAcl",
               + "s3:ListBucket",
-            ]
-          + resources = [
-              + (known after apply),
-            ]
-        }
-      + statement {
-          + actions   = [
-              + "kms:Decrypt",
-              + "kms:GenerateDataKey",
             ]
           + resources = [
               + (known after apply),
@@ -1986,9 +1975,8 @@ Terraform will perform the following actions:
       + id             = (known after apply)
       + name           = "fleetsec-prod"
       + region         = "us-east-1"
-      + s3_bucket_name = (known after apply)
+      + s3_bucket_name = "fleetsec-prod-access-123456789012"
       + s3_key_prefix  = "config"
-      + s3_kms_key_arn = (known after apply)
     }
 
   # module.security_baseline.aws_db_instance.this will be created
@@ -3517,7 +3505,6 @@ Terraform will perform the following actions:
                           + Service = [
                               + "events.amazonaws.com",
                               + "delivery.logs.amazonaws.com",
-                              + "config.amazonaws.com",
                               + "cloudwatch.amazonaws.com",
                               + "cloudtrail.amazonaws.com",
                             ]
@@ -4231,7 +4218,7 @@ Terraform will perform the following actions:
 
   # module.security_baseline.aws_s3_bucket_object_lock_configuration.logs will be created
   + resource "aws_s3_bucket_object_lock_configuration" "logs" {
-      + bucket              = (known after apply)
+      + bucket              = "fleetsec-prod-logs-123456789012"
       + id                  = (known after apply)
       + object_lock_enabled = "Enabled"
       + region              = "us-east-1"
