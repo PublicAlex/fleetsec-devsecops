@@ -1,0 +1,58 @@
+name: break-glass
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Rama con el cambio de emergencia
+        required: true
+      reason:
+        description: Por que no puede esperar al pipeline
+        required: true
+
+permissions: {}
+
+jobs:
+  open:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ inputs.branch }}
+      REASON: ${{ inputs.reason }}
+      ACTOR: ${{ github.actor }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Validar entradas
+        run: |
+          [[ "$BRANCH" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ && "$BRANCH" != main ]] || { echo "Rama invalida"; exit 1; }
+          [ "${#REASON}" -ge 20 ] || { echo "Explica la razon (20 caracteres o mas)"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {ref: "${{ inputs.branch }}"}
+      - name: Abrir Issue CRITICAL
+        id: issue
+        run: |
+          gh label create security/critical --color B60205 --force
+          gh label create break-glass --color B60205 --force
+          printf 'Solicitado por: %s\nRama: %s\nRazon: %s\nEjecucion: %s\n\nCerrar solo cuando el cambio haya pasado el pipeline completo.\n' "$ACTOR" "$BRANCH" "$REASON" "$RUN_URL" > body.md
+          echo "url=$(gh issue create --title "[CRITICAL] Break-glass $RUN_ID" --label security/critical --label break-glass --body-file body.md)" >> "$GITHUB_OUTPUT"
+      - name: Registrar en el historial y abrir el PR
+        env:
+          ISSUE: ${{ steps.issue.outputs.url }}
+        run: |
+          mkdir -p docs/break-glass
+          printf '# Break-glass %s\n\n- Fecha: %s\n- Solicitante: %s\n- Rama: %s\n- Razon: %s\n- Issue: %s\n- Ejecucion: %s\n' "$RUN_ID" "$(date -u +%FT%TZ)" "$ACTOR" "$BRANCH" "$REASON" "$ISSUE" "$RUN_URL" > "docs/break-glass/$RUN_ID.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/break-glass
+          git commit -m "docs(break-glass): registrar emergencia $RUN_ID"
+          git push origin "HEAD:$BRANCH"
+          # Lo abre el bot para que los dos responsables puedan aprobarlo.
+          gh pr create --base main --head "$BRANCH" --title "fix: break-glass $RUN_ID" --label break-glass --body "Emergencia registrada en $ISSUE. Requiere la aprobacion de los dos responsables de CODEOWNERS."
+          gh workflow run security.yml --ref "$BRANCH"
