@@ -42,9 +42,19 @@ variable "app_port" {
 }
 
 variable "log_retention_days" {
-  description = "Retencion en CloudWatch y Object Lock del bucket de logs."
+  description = "Retencion en CloudWatch Logs. No bloquea: los grupos se pueden borrar en cualquier momento."
   type        = number
   default     = 365
+}
+
+variable "object_lock_days" {
+  description = "Dias de bloqueo COMPLIANCE del bucket de logs. Es irreversible por objeto, ni root puede acortarlo."
+  type        = number
+  default     = 30
+  validation {
+    condition     = var.object_lock_days >= 1 && var.object_lock_days <= 30
+    error_message = "object_lock_days debe estar entre 1 y 30: el bloqueo COMPLIANCE no se puede deshacer."
+  }
 }
 
 variable "services" {

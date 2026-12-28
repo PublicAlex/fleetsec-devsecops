@@ -92,7 +92,7 @@ resource "aws_s3_bucket_object_lock_configuration" "logs" {
   rule {
     default_retention {
       mode = "COMPLIANCE"
-      days = var.log_retention_days
+      days = var.object_lock_days
     }
   }
   depends_on = [aws_s3_bucket_versioning.this]

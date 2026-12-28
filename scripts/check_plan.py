@@ -41,8 +41,8 @@ def evaluate(plan):
     sse = {k: v["rule"][0]["apply_server_side_encryption_by_default"][0]["sse_algorithm"]
            for k, v in get("aws_s3_bucket_server_side_encryption_configuration").items()}
     checks["S3: SSE-KMS en data y logs; SSE-S3 en access"] = sse == {"data": "aws:kms", "logs": "aws:kms", "access": "AES256"}
-    checks["S3: Object Lock COMPLIANCE en logs"] = any(
-        r["default_retention"][0]["mode"] == "COMPLIANCE"
+    checks["S3: Object Lock COMPLIANCE en logs, maximo 30 dias"] = any(
+        r["default_retention"][0]["mode"] == "COMPLIANCE" and r["default_retention"][0]["days"] <= 30
         for o in get("aws_s3_bucket_object_lock_configuration").values() for r in o["rule"])
 
     detectors = get("aws_guardduty_detector")
