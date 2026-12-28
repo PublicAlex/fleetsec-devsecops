@@ -1,0 +1,39 @@
+# Entorno de demostracion: docker compose up --build
+#   http://127.0.0.1:8010/docs  API segura de FleetSec
+#   http://127.0.0.1:3010       OWASP Juice Shop, objetivo del VAPT
+# Todo escucha solo en 127.0.0.1: Juice Shop es vulnerable a proposito y nunca debe exponerse a la red.
+name: fleetsec
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 200
+
+services:
+  api:
+    <<: *hardening
+    build: .
+    # Sin JWT_SECRET en el entorno se genera uno aleatorio en cada arranque; nunca hay un valor por defecto.
+    command:
+      - sh
+      - -c
+      - >-
+        export JWT_SECRET="$${JWT_SECRET:-$$(python -c 'import secrets; print(secrets.token_hex(32))')}";
+        exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --no-access-log --no-server-header
+    environment: [JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, FETCH_ALLOWED_HOSTS]
+    ports: ["127.0.0.1:8010:8000"]
+    networks: [app]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 256m
+
+  juice-shop:
+    <<: *hardening
+    image: bkimminich/juice-shop:v20.5.0@sha256:c8288fd89be5f223479806211603c3de10c62fc650bba101772f2aef5abeef0d
+    ports: ["127.0.0.1:3010:3000"]
+    networks: [lab]
+    mem_limit: 768m
+
+networks:
+  app:
+  lab:
