@@ -15,3 +15,11 @@ condition = "AND"
 regexTarget = "line"
 paths = ['''^tests/conftest\.py$''']
 regexes = ['''PASSWORD = "clave-de-prueba-123"''']
+
+# Las reglas por defecto cubren claves AWS y JWT; esta agrega credenciales en cadenas de conexion.
+[[rules]]
+id = "fleetsec-db-url"
+description = "Contrasena en cadena de conexion a base de datos"
+regex = '''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?)://[^\s:/@]+:([^\s@/$\{]{6,})@'''
+secretGroup = 1
+keywords = ["postgres", "mysql", "mariadb", "mongodb"]
