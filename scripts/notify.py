@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 LABEL = "ci/errores"
 FINDING = re.compile(r"BLOQUEA .+|Check: CKV\w+.+|FAILED for resource: .+|FAILED tests/.+|leaks found: .+")
@@ -29,6 +30,18 @@ def gh(*args):
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
+def job_log(repo, job_id, attempts=6, wait=5):
+    """GitHub tarda unos segundos en publicar el log de una etapa recien terminada. Sin log, se avisa igual."""
+    for attempt in range(attempts):
+        try:
+            return gh("api", f"repos/{repo}/actions/jobs/{job_id}/logs")
+        except subprocess.CalledProcessError as error:
+            print(f"log {job_id} no disponible: {error.stderr.strip()}")
+            if attempt < attempts - 1:
+                time.sleep(wait)
+    return ""
+
+
 def main(needs):
     env = os.environ
     repo, branch, url = env["GITHUB_REPOSITORY"], env["GITHUB_REF_NAME"], f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
@@ -43,7 +56,7 @@ def main(needs):
         return
     jobs = json.loads(gh("api", f"repos/{repo}/actions/runs/{env['GITHUB_RUN_ID']}/jobs?per_page=100"))["jobs"]
     ids = {j["name"]: j["id"] for j in jobs}
-    failed = {s: findings(gh("api", f"repos/{repo}/actions/jobs/{ids[s]}/logs")) if s in ids else [] for s in stages}
+    failed = {s: findings(job_log(repo, ids[s])) if s in ids else [] for s in stages}
     text = body(branch, env["GITHUB_SHA"][:7], env["GITHUB_ACTOR"], url, failed)
     with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
         summary.write(text + "\n")
