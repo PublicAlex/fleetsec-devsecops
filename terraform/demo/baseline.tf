@@ -362,9 +362,9 @@ resource "aws_iam_role_policy" "config" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
-      { Effect = "Allow", Action = "s3:PutObject", Resource = "${aws_s3_bucket.this["logs"].arn}/config/AWSLogs/${local.account_id}/*" },
-      { Effect = "Allow", Action = ["s3:GetBucketAcl", "s3:ListBucket"], Resource = aws_s3_bucket.this["logs"].arn },
-      { Effect = "Allow", Action = ["kms:Decrypt", "kms:GenerateDataKey"], Resource = aws_kms_key.this["logs"].arn },
+      { Effect = "Allow", Action = "s3:PutObject", Resource = "${aws_s3_bucket.this["data"].arn}/config/AWSLogs/${local.account_id}/*" },
+      { Effect = "Allow", Action = ["s3:GetBucketAcl", "s3:ListBucket"], Resource = aws_s3_bucket.this["data"].arn },
+      { Effect = "Allow", Action = ["kms:Decrypt", "kms:GenerateDataKey"], Resource = aws_kms_key.this["data"].arn },
     ]
   })
 }
@@ -379,10 +379,11 @@ resource "aws_config_configuration_recorder" "this" {
 }
 
 resource "aws_config_delivery_channel" "this" {
+  # Config no admite buckets con retencion por defecto de Object Lock: entrega en "data".
   name           = local.name
-  s3_bucket_name = aws_s3_bucket.this["logs"].id
+  s3_bucket_name = aws_s3_bucket.this["data"].id
   s3_key_prefix  = "config"
-  s3_kms_key_arn = aws_kms_key.this["logs"].arn
+  s3_kms_key_arn = aws_kms_key.this["data"].arn
   depends_on     = [aws_config_configuration_recorder.this, aws_iam_role_policy.config]
 }
 
