@@ -1,25 +1,25 @@
-module.security_baseline.data.aws_iam_policy_document.events: Reading...
-module.security_baseline.data.aws_iam_policy_document.events: Read complete after 0s [id=3514303636]
+module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Reading...
-module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.rds_monitoring_assume: Read complete after 0s [id=76086537]
+module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Read complete after 0s [id=2460375845]
+module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Read complete after 0s [id=1118853403]
+module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Read complete after 0s [id=2460375845]
 module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Read complete after 0s [id=3168893271]
+module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Reading...
 module.security_baseline.data.aws_iam_policy_document.service_assume["events"]: Read complete after 0s [id=1577230968]
-module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Read complete after 0s [id=2480448274]
+module.security_baseline.data.aws_iam_policy_document.events: Reading...
+module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.service_assume["cloudtrail"]: Read complete after 0s [id=3168893271]
 module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.events: Read complete after 0s [id=3514303636]
 module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Reading...
+module.security_baseline.data.aws_iam_policy_document.service_assume["config"]: Read complete after 0s [id=2480448274]
 module.security_baseline.data.aws_iam_policy_document.assume["flow"]: Read complete after 0s [id=1027923384]
 module.security_baseline.data.aws_iam_policy_document.assume["ecs"]: Read complete after 0s [id=2209544643]
-module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["ecs"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Reading...
-module.security_baseline.data.aws_iam_policy_document.kms["s3"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["rds"]: Read complete after 0s [id=2460375845]
-module.security_baseline.data.aws_iam_policy_document.kms["logs"]: Read complete after 0s [id=1118853403]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -495,6 +495,244 @@ Terraform will perform the following actions:
               + (known after apply),
             ]
         }
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ap-northeast-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ap-northeast-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ap-northeast-2"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ap-northeast-2"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ap-northeast-3"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ap-northeast-3"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ap-south-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ap-south-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ap-southeast-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ap-southeast-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ap-southeast-2"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ap-southeast-2"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["ca-central-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "ca-central-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["eu-central-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "eu-central-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["eu-north-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "eu-north-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["eu-west-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "eu-west-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["eu-west-2"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "eu-west-2"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["eu-west-3"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "eu-west-3"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["sa-east-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "sa-east-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["us-east-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-east-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["us-east-2"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-east-2"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["us-west-1"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-1"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
+    }
+
+  # module.security_baseline.aws_accessanalyzer_analyzer.this["us-west-2"] will be created
+  + resource "aws_accessanalyzer_analyzer" "this" {
+      + analyzer_name = "fleetsec-prod-external-access"
+      + arn           = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-west-2"
+      + tags_all      = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "terraform"
+          + "Project"     = "fleetsec"
+        }
+      + type          = "ACCOUNT"
     }
 
   # module.security_baseline.aws_cloudfront_distribution.this will be created
@@ -4412,13 +4650,22 @@ Terraform will perform the following actions:
         }
     }
 
-  # module.security_baseline.aws_s3_bucket_logging.data will be created
-  + resource "aws_s3_bucket_logging" "data" {
+  # module.security_baseline.aws_s3_bucket_logging.this["data"] will be created
+  + resource "aws_s3_bucket_logging" "this" {
       + bucket        = (known after apply)
       + id            = (known after apply)
       + region        = "us-east-1"
       + target_bucket = (known after apply)
-      + target_prefix = "s3-access/"
+      + target_prefix = "s3-access/data/"
+    }
+
+  # module.security_baseline.aws_s3_bucket_logging.this["logs"] will be created
+  + resource "aws_s3_bucket_logging" "this" {
+      + bucket        = (known after apply)
+      + id            = (known after apply)
+      + region        = "us-east-1"
+      + target_bucket = (known after apply)
+      + target_prefix = "s3-access/logs/"
     }
 
   # module.security_baseline.aws_s3_bucket_object_lock_configuration.logs will be created
@@ -5731,7 +5978,7 @@ Terraform will perform the following actions:
         }
     }
 
-Plan: 230 to add, 0 to change, 0 to destroy.
+Plan: 248 to add, 0 to change, 0 to destroy.
 
 ─────────────────────────────────────────────────────────────────────────────
 

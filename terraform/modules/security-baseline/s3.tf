@@ -22,7 +22,7 @@ resource "aws_s3_bucket" "this" {
   #checkov:skip=CKV2_AWS_62:No hay consumidores de eventos; la deteccion usa CloudTrail y GuardDuty (2026-12-28, PublicAlex)
   #checkov:skip=CKV_AWS_144:Replica entre regiones fuera de alcance; riesgo aceptado y listado en proximos pasos (2026-12-28, PublicAlex)
   #checkov:skip=CKV_AWS_145:Solo aplica al bucket access, cuyo servicio de entrega no soporta CMK (2026-12-28, PublicAlex)
-  #checkov:skip=CKV_AWS_18:Solo data registra accesos; registrar los buckets de logs crearia un bucle (2026-12-28, PublicAlex)
+  #checkov:skip=CKV_AWS_18:Falta solo en access, el destino de los registros; registrarse a si mismo crearia un bucle (2026-12-28, PublicAlex)
   bucket              = each.value.name
   object_lock_enabled = each.key == "logs"
 
@@ -98,10 +98,12 @@ resource "aws_s3_bucket_object_lock_configuration" "logs" {
   depends_on = [aws_s3_bucket_versioning.this]
 }
 
-resource "aws_s3_bucket_logging" "data" {
-  bucket        = aws_s3_bucket.this["data"].id
+resource "aws_s3_bucket_logging" "this" {
+  for_each = toset(["data", "logs"])
+
+  bucket        = aws_s3_bucket.this[each.key].id
   target_bucket = aws_s3_bucket.this["access"].id
-  target_prefix = "s3-access/"
+  target_prefix = "s3-access/${each.key}/"
 }
 
 data "aws_iam_policy_document" "bucket" {

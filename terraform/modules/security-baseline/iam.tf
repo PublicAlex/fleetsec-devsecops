@@ -161,3 +161,12 @@ resource "aws_iam_role_policy" "task" {
   role   = aws_iam_role.task[each.key].id
   policy = data.aws_iam_policy_document.task[each.key].json
 }
+
+# Detecta buckets, roles, claves o secretos compartidos fuera de la cuenta.
+resource "aws_accessanalyzer_analyzer" "this" {
+  for_each = var.guardduty_regions
+
+  region        = each.key
+  analyzer_name = "${var.name}-external-access"
+  type          = "ACCOUNT"
+}
