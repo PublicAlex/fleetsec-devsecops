@@ -1,0 +1,8 @@
+type,value,first_seen,confidence,action,context
+ip-dst,185.220.101.22,T+00:00,high,block,Nodo de salida Tor AS60729; login de consola y destino de la exfiltracion
+ip-src,10.0.2.45,T+01:10,high,isolate,Host interno que envio ~49 GB; IP privada
+aws-instance-id,i-0abc1234def56789,T+01:50,high,isolate,DNS exfiltration segun GuardDuty
+aws-iam-user,svc-monitoring,T+00:15,high,disable,Cuenta de servicio con consola y AdministratorAccess
+docker-image,docker.io/attacker/exfil:latest,T+01:40,high,block,Registrada en una definicion de tarea ECS de produccion
+aws-s3-bucket,fleetpay-prod-drivers,T+00:35,affected-asset,assess,387 GetObject y 45.7 GB
+aws-kms-key,prod-data-key,T+00:58,affected-asset,review,12 kms:Decrypt
