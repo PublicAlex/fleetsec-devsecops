@@ -43,3 +43,9 @@ Estado de todas: **aceptada**, diciembre de 2026.
 - **Contexto:** `ConsoleLoginSuccess.B`, la primera señal del breach, es *Medium*. Avisar solo desde HIGH, como pide el enunciado, la habría ignorado.
 - **Decisión:** avisar de HIGH o superior **y** de todo `UnauthorizedAccess:IAMUser/*`.
 - **Consecuencia:** algo más de ruido, a cambio de detectar el acceso inicial.
+
+## ADR-08 · Ramas por ambiente y despliegue por OIDC
+
+- **Contexto:** el pipeline validaba, pero el despliegue era manual y nada obligaba a que lo desplegado hubiera pasado los controles. El repositorio es público.
+- **Decisión:** `dev` avisa, `staging` bloquea y despliega, `main` se une a mano. GitHub obtiene un permiso temporal por OIDC y el servidor descarga la versión por su cuenta.
+- **Consecuencia:** no hay claves guardadas y comprometer el pipeline no da control sobre la infraestructura. A cambio, el despliegue tarda hasta un minuto más y sigue siendo posible publicar una imagen con ese rol: el siguiente paso es firmarlas.

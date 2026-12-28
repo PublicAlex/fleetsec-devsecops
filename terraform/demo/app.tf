@@ -164,6 +164,20 @@ resource "aws_s3_object" "image" {
   depends_on  = [aws_s3_bucket_server_side_encryption_configuration.this]
 }
 
+# Version activa. Terraform solo pone la primera; despues la cambia el pipeline desde staging.
+resource "aws_s3_object" "current" {
+  count = local.n
+
+  bucket  = aws_s3_bucket.this["data"].id
+  key     = "releases/current"
+  content = filesha256(var.app_image_tar)
+
+  lifecycle {
+    ignore_changes = [content]
+  }
+  depends_on = [aws_s3_object.image]
+}
+
 resource "aws_cloudwatch_log_group" "app" {
   count = local.n
 
@@ -236,12 +250,11 @@ resource "aws_instance" "app" {
   }
 
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
-    region     = local.region
-    image_uri  = "s3://${aws_s3_bucket.this["data"].id}/${aws_s3_object.image[0].key}"
-    image_hash = filesha256(var.app_image_tar)
-    secret_id  = aws_secretsmanager_secret.jwt[0].id
-    log_group  = aws_cloudwatch_log_group.app[0].name
-    port       = local.app_port
+    region    = local.region
+    releases  = "s3://${aws_s3_bucket.this["data"].id}/releases"
+    secret_id = aws_secretsmanager_secret.jwt[0].id
+    log_group = aws_cloudwatch_log_group.app[0].name
+    port      = local.app_port
   })
 
   lifecycle {
@@ -253,6 +266,7 @@ resource "aws_instance" "app" {
     aws_secretsmanager_secret_version.jwt, aws_iam_role_policy.app, aws_vpc_endpoint.interface,
     aws_route_table_association.app, aws_vpc_security_group_egress_rule.app_s3,
     aws_vpc_security_group_egress_rule.app_endpoints, aws_vpc_security_group_ingress_rule.endpoints,
+    aws_s3_object.current,
   ]
 }
 
