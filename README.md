@@ -99,7 +99,20 @@ flowchart LR
   S3 -.->|eventos de datos| CT
 ```
 
-La demo desplegada es más pequeña: una instancia EC2 privada en lugar de ECS, sin ALB ni RDS. Tiene 76 de sus 77 recursos. Falta CloudFront, porque AWS exige verificar la cuenta antes de crearlo, y sin él **la demo no tiene URL pública**.
+La demo desplegada es más pequeña: una instancia EC2 privada en lugar de ECS, sin ALB ni RDS. Tiene 80 de sus 81 recursos. Falta CloudFront, porque AWS exige verificar la cuenta antes de crearlo, y sin él **la demo no tiene URL pública**.
+
+### Del commit a AWS
+
+```mermaid
+flowchart LR
+  D[dev<br/>revisión rápida] -->|PR| S[staging<br/>revisión completa]
+  D -.->|errores| I[Issue al autor]
+  S -->|gate en verde<br/>permiso OIDC| B[(S3<br/>versión nueva)]
+  E[EC2 de la demo] -->|consulta cada minuto<br/>verifica el hash| B
+  S -->|PR y unión manual| M[main<br/>versión estable]
+```
+
+GitHub no guarda claves de AWS. Su permiso temporal solo publica versiones y lee los logs de la API. Detalle en [docs/pipeline.md](docs/pipeline.md#ramas-y-despliegue).
 
 ## Remediaciones
 
@@ -120,7 +133,7 @@ Cada una tiene una prueba del ataque rechazado y otra del uso legítimo en [`tes
 
 ## Decisiones de arquitectura
 
-Siete ADR en [docs/adr](docs/adr/README.md): bloqueo de logs a 30 días, subredes sin salida, bucket aparte para Config, WAF en el borde, SQLite temporal, producción en `plan` y avisos de GuardDuty por tipo.
+Ocho ADR en [docs/adr](docs/adr/README.md): bloqueo de logs a 30 días, subredes sin salida, bucket aparte para Config, WAF en el borde, SQLite temporal, producción en `plan`, avisos de GuardDuty por tipo y despliegue por OIDC.
 
 ## Reporte de IA
 
@@ -176,6 +189,6 @@ La uso para proponer, redactar y comprobar. La decisión y la responsabilidad so
 
 1. MFA obligatorio y SCP, los dos controles que habrían frenado el breach.
 2. Route 53 DNS Firewall y AWS Config en todas las regiones.
-3. Despliegue desde GitHub con OIDC, sin credenciales permanentes.
+3. Extender el despliegue por OIDC a producción, con aprobación de otra persona.
 4. Firma de imágenes y verificación antes de desplegar.
 5. Réplica de los logs en una cuenta de AWS separada.

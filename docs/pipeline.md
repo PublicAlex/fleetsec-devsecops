@@ -12,6 +12,7 @@ flowchart LR
   C -->|misma imagen| D[dast<br/>ZAP con JWT]
   S & A & T & C & I & D --> G{gate}
   G -->|todo en verde| M[se puede fusionar]
+  G -->|push a staging| Y[deploy<br/>OIDC a AWS]
   G -->|algo falla| B[break-glass<br/>2 aprobaciones]
 ```
 
@@ -23,6 +24,26 @@ flowchart LR
 | container | CVSS ≥ 8,0 en dependencias directas o ≥ 9,0 en indirectas; CRITICAL en la imagen; base sin digest | 43 s |
 | iac | `plan` con errores, un control ausente, Checkov, o SSH/RDP abiertos a internet | 56 s |
 | dast | HIGH o CRITICAL de ZAP, o cobertura menor al 80 % del OpenAPI. Un MEDIUM crea un Issue `security/medium` | 114 s |
+
+## Ramas y despliegue
+
+| Rama | Qué corre | Si falla | Despliega |
+|---|---|---|---|
+| `dev` y `demo/**` | Todo menos ZAP | Avisa al autor en un Issue `ci/errores`, que se cierra al corregirlo | No |
+| `staging` | Todo | Bloquea el PR y el despliegue | Sí, a la demo de AWS |
+| `main` | Todo | Bloquea el PR | No. La unión es manual |
+
+A `staging` y `main` solo se entra por PR con `gate` en verde. `main` exige además la aprobación de un responsable.
+
+El despliegue ([`scripts/deploy.sh`](../scripts/deploy.sh), [`deploy.tf`](../terraform/demo/deploy.tf)):
+
+1. `deploy` obtiene por OIDC un permiso de 15 minutos, válido solo para el entorno `staging` de este repositorio.
+2. Sube a S3 la misma imagen que analizaron Trivy y ZAP, y cambia el puntero `releases/current`.
+3. El servidor consulta el puntero cada minuto, descarga la versión y verifica su SHA-256.
+4. Si la versión nueva no responde en `/health` en un minuto, vuelve a la anterior.
+5. El pipeline termina en verde solo cuando ve en los logs que la versión nueva respondió.
+
+El rol no puede tocar el servidor, la red, IAM ni los logs. El servidor no acepta conexiones de GitHub: es él quien consulta.
 
 ## Optimizaciones de tiempo
 
@@ -48,6 +69,8 @@ Las reglas de aprobación tienen pruebas automáticas. `gate` ejecuta la versió
 
 ## Limitaciones
 
+- Hay un solo ambiente en AWS. Producción se queda en `plan` ([ADR-06](adr/README.md)).
+- El puntero de versión no está firmado: quien obtenga el rol de despliegue podría publicar otra imagen.
 - **Las dos cuentas aprobadoras son de la misma persona.** Demuestran el mecanismo, no una separación de funciones real. En producción deben ser dos personas.
 - El break-glass no se ha ejecutado aún en GitHub de principio a fin.
 - No se ha creado un Issue MEDIUM real: ZAP no encontró ninguno.
