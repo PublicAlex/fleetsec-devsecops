@@ -48,7 +48,7 @@ jobs:
       - name: Probar las reglas propias
         run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP" semgrep scan --test semgrep
       - name: Semgrep
-        run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP" semgrep scan --metrics off --config semgrep/fleetsec.yml --config p/python --config p/owasp-top-ten --config p/dockerfile --config p/github-actions --json --output semgrep.json app scripts Dockerfile .github
+        run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP" semgrep scan --metrics off --config semgrep/fleetsec.yml --config p/python --config p/owasp-top-ten --config p/dockerfile --config p/github-actions --json --output semgrep.json app scripts terraform/demo/proxy.py Dockerfile .github
       - name: Quality gate, 0 HIGH o CRITICAL
         run: python3 scripts/gates.py semgrep semgrep.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -230,4 +230,5 @@ jobs:
         env:
           BUCKET: ${{ secrets.AWS_DEPLOY_BUCKET }}
           LOG_GROUP: ${{ vars.AWS_LOG_GROUP }}
+          APP_URL: ${{ vars.APP_URL }}
         run: scripts/deploy.sh out/image.tar
