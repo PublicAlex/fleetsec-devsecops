@@ -1,9 +1,14 @@
 name: security
 
+# dev y demo/**: revision rapida, avisa en un Issue y no bloquea.
+# staging: revision completa con ZAP; si pasa, despliega en AWS.
+# main: solo recibe cambios por PR, con gate en verde y union manual.
+
 on:
   push:
-    branches: [main]
+    branches: [dev, staging, main, "demo/**"]
   pull_request:
+    branches: [staging, main]
   workflow_dispatch:
 
 permissions:
@@ -43,7 +48,7 @@ jobs:
       - name: Probar las reglas propias
         run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP" semgrep scan --test semgrep
       - name: Semgrep
-        run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP" semgrep scan --metrics off --config semgrep/fleetsec.yml --config p/python --config p/owasp-top-ten --config p/dockerfile --config p/github-actions --json --output semgrep.json app scripts Dockerfile .github
+        run: docker run --rm -v "$PWD:/src" -w /src "$SEMGREP" semgrep scan --metrics off --config semgrep/fleetsec.yml --config p/python --config p/owasp-top-ten --config p/dockerfile --config p/github-actions --json --output semgrep.json app scripts terraform/demo/proxy.py Dockerfile .github
       - name: Quality gate, 0 HIGH o CRITICAL
         run: python3 scripts/gates.py semgrep semgrep.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -126,6 +131,7 @@ jobs:
           grep -q CKV_AWS_24 out/negative.txt && grep -q CKV_AWS_25 out/negative.txt && echo "bloquea 22 y 3389"
 
   dast:
+    if: github.event_name != 'push' || github.ref_name == 'staging' || github.ref_name == 'main'
     needs: container
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -154,9 +160,29 @@ jobs:
         if: always()
         with: {name: dast, path: out/dast, if-no-files-found: ignore}
 
-  # Unico check obligatorio en main. Si algo falla, solo lo aprueba un break-glass valido.
+  notify:
+    if: always() && github.event_name == 'push' && github.ref_name != 'staging' && github.ref_name != 'main'
+    needs: [secrets, sast, tests, container, iac]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Avisar errores al autor
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/notify.py "$NEEDS"
+
+  # Unico check obligatorio en staging y main. Si algo falla, solo lo aprueba un break-glass valido.
   gate:
-    if: always()
+    # GitHub da por bueno un check obligatorio omitido: en ramas de trabajo no puede llamarse "gate".
+    name: ${{ (github.event_name != 'push' || github.ref_name == 'staging' || github.ref_name == 'main') && 'gate' || 'gate-no-aplica' }}
+    if: always() && (github.event_name != 'push' || github.ref_name == 'staging' || github.ref_name == 'main')
     needs: [secrets, sast, tests, container, iac, dast]
     runs-on: ubuntu-24.04
     timeout-minutes: 3
@@ -177,3 +203,32 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           python3 scripts/gates.py jobs "$NEEDS" || python3 scripts/break_glass.py "$HEAD_SHA"
+
+  deploy:
+    if: github.event_name == 'push' && github.ref_name == 'staging'
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: staging
+    concurrency: deploy-staging
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: image, path: out}
+      - name: Permiso temporal de AWS por OIDC
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE }}
+          aws-region: us-east-1
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+      - name: Publicar la imagen analizada y esperar a que responda
+        env:
+          BUCKET: ${{ secrets.AWS_DEPLOY_BUCKET }}
+          LOG_GROUP: ${{ vars.AWS_LOG_GROUP }}
+          APP_URL: ${{ vars.APP_URL }}
+        run: scripts/deploy.sh out/image.tar

@@ -1,34 +1,69 @@
 #!/bin/bash
 set -euo pipefail
-export AWS_DEFAULT_REGION=${region}
 
 dnf install -y docker
 systemctl enable --now docker
-
-aws s3 cp "${image_uri}" /var/tmp/app.tar.gz
-echo "${image_hash}  /var/tmp/app.tar.gz" | sha256sum -c -
-docker load -i /var/tmp/app.tar.gz | sed -n 's/^Loaded image: //p' > /etc/app-image
-rm /var/tmp/app.tar.gz
 
 # El secreto se lee en cada arranque y solo existe en tmpfs (/run).
 cat > /usr/local/bin/run-app <<'SCRIPT'
 #!/bin/bash
 set -euo pipefail
 umask 077
+release=$(cat /etc/app-release)
 printf 'JWT_SECRET=%s\n' "$(aws secretsmanager get-secret-value --region ${region} --secret-id ${secret_id} --query SecretString --output text)" > /run/app.env
-echo 'TRUST_PROXY=1' >> /run/app.env
+printf 'TRUST_PROXY=1\nROOT_PATH=/%s\n' '${stage}' >> /run/app.env
 docker rm -f app 2>/dev/null || true
 exec docker run --name app --env-file /run/app.env -p ${port}:${port} \
   --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
-  --log-driver awslogs --log-opt awslogs-region=${region} --log-opt awslogs-group=${log_group} --log-opt awslogs-stream=app \
-  "$(cat /etc/app-image)"
+  --log-driver awslogs --log-opt awslogs-region=${region} --log-opt awslogs-group=${log_group} --log-opt "awslogs-stream=app-$${release:0:12}" \
+  "app:$release"
 SCRIPT
-chmod 755 /usr/local/bin/run-app
+
+# El servidor busca la version activa cada minuto: el pipeline no necesita ningun permiso sobre el.
+cat > /usr/local/bin/update-app <<'SCRIPT'
+#!/bin/bash
+set -euo pipefail
+export AWS_DEFAULT_REGION=${region}
+want=$(aws s3 cp "${releases}/current" -)
+[[ "$want" =~ ^[0-9a-f]{64}$ ]] || { echo "version invalida"; exit 1; }
+previous=$(cat /etc/app-release 2>/dev/null || true)
+[ "$want" != "$previous" ] || exit 0
+[ "$want" != "$(cat /etc/app-rejected 2>/dev/null || true)" ] || exit 0
+
+trap 'rm -f /var/tmp/app.tar.gz' EXIT
+aws s3 cp --only-show-errors "${releases}/$want.tar.gz" /var/tmp/app.tar.gz
+echo "$want  /var/tmp/app.tar.gz" | sha256sum -c -
+docker tag "$(docker load -i /var/tmp/app.tar.gz | sed -n 's/^Loaded image: //p')" "app:$want"
+
+echo "$want" > /etc/app-release
+systemctl restart app
+for _ in $(seq 30); do
+  sleep 2
+  if curl -fsS -o /dev/null --max-time 2 http://127.0.0.1:${port}/health; then
+    echo "activa $want"
+    docker images app --format '{{.Tag}}' | grep -vxF -e "$want" -e "$${previous:-ninguna}" | xargs -r -I{} docker rmi "app:{}" || true
+    exit 0
+  fi
+done
+
+echo "$want no responde; se vuelve a $${previous:-ninguna}"
+echo "$want" > /etc/app-rejected
+if [ -n "$previous" ]; then
+  echo "$previous" > /etc/app-release
+  systemctl restart app
+else
+  rm /etc/app-release
+  systemctl stop app
+fi
+exit 1
+SCRIPT
+chmod 755 /usr/local/bin/run-app /usr/local/bin/update-app
 
 cat > /etc/systemd/system/app.service <<'UNIT'
 [Unit]
 Requires=docker.service
 After=docker.service network-online.target
+ConditionPathExists=/etc/app-release
 [Service]
 ExecStart=/usr/local/bin/run-app
 Restart=always
@@ -36,4 +71,21 @@ RestartSec=10
 [Install]
 WantedBy=multi-user.target
 UNIT
-systemctl enable --now app
+cat > /etc/systemd/system/update-app.service <<'UNIT'
+[Unit]
+After=docker.service network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/update-app
+UNIT
+cat > /etc/systemd/system/update-app.timer <<'UNIT'
+[Timer]
+OnBootSec=30
+OnUnitInactiveSec=60
+[Install]
+WantedBy=timers.target
+UNIT
+systemctl daemon-reload
+systemctl enable app
+systemctl start update-app || true
+systemctl enable --now update-app.timer

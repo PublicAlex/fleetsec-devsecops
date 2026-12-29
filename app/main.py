@@ -10,7 +10,7 @@ from defusedxml import DefusedXmlException
 from defusedxml import ElementTree as SafeET
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -75,7 +75,7 @@ class FetchIn(StrictModel):
 
 
 def client_ip(request: Request) -> str:
-    # El ultimo valor lo agrega CloudFront; los anteriores los controla el cliente.
+    # El ultimo valor lo pone el proxy (CloudFront o API Gateway); los anteriores los controla el cliente.
     if request.app.state.settings.trust_proxy and (forwarded := request.headers.get("x-forwarded-for")):
         return forwarded.split(",")[-1].strip()
     return request.client.host if request.client else "desconocida"
@@ -105,6 +105,11 @@ def current_user(request: Request, db: Db, credentials: Annotated[HTTPAuthorizat
 
 
 CurrentUser = Annotated[dict, Depends(current_user)]
+
+
+@router.get("/", include_in_schema=False)
+def index(request: Request):
+    return RedirectResponse(f"{request.app.state.settings.root_path}/docs", 307)
 
 
 @router.get("/health")
@@ -242,7 +247,7 @@ def fetch(body: FetchIn, request: Request, user: CurrentUser):
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     configure_logging()
-    app = FastAPI(title="FleetSec API", version="1.0.0")
+    app = FastAPI(title="FleetSec API", version="1.0.0", root_path=settings.root_path)
     app.state.settings = settings
     app.state.login_limiter = RateLimiter(limit=5, window=300)
     app.state.ip_limiter = RateLimiter(limit=30, window=300)

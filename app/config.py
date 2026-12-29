@@ -11,6 +11,7 @@ class Settings:
     reports_dir: Path = Path(__file__).parent / "reports"
     fetch_allowed_hosts: frozenset[str] = frozenset()
     trust_proxy: bool = False
+    root_path: str = ""  # prefijo publico que agrega el proxy, por ejemplo /demo
     token_minutes: int = 30
     admin_email: str | None = None
     admin_password: str | None = field(default=None, repr=False)
@@ -27,6 +28,7 @@ class Settings:
             db_path=os.getenv("DB_PATH", cls.db_path),
             fetch_allowed_hosts=frozenset(h.strip().lower() for h in hosts.split(",") if h.strip()),
             trust_proxy=os.getenv("TRUST_PROXY") == "1",
+            root_path=os.getenv("ROOT_PATH", ""),
             admin_email=os.getenv("ADMIN_EMAIL"),
             admin_password=os.getenv("ADMIN_PASSWORD"),
         )
