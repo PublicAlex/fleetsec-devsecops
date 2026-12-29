@@ -1,0 +1,20 @@
+Simulacro de break-glass en GitHub, 2026-12-29 (UTC)
+PR:        https://github.com/PublicAlex/fleetsec-devsecops/pull/7 (cerrado sin unir)
+Issue:     https://github.com/PublicAlex/fleetsec-devsecops/issues/6
+Solicitud: https://github.com/PublicAlex/fleetsec-devsecops/actions/runs/52566477352
+Pipeline:  https://github.com/PublicAlex/fleetsec-devsecops/actions/runs/52566825943
+Fallo a proposito: SSH abierto a internet (Checkov CKV_AWS_24), solo en la rama del simulacro.
+
+Salida de gate sobre el commit 01fa83d28130dc151786528fd83d8c92f40d4033:
+
+Intento 1, sin aprobaciones        -> failure
+16:47:00 BLOQUEA etapa iac: failure
+16:47:04 BLOQUEA 0 de 2 aprobaciones de CODEOWNERS sobre este commit
+
+Intento 2, aprueba PublicAlex      -> failure
+16:53:17 BLOQUEA etapa iac: failure
+16:53:20 BLOQUEA 1 de 2 aprobaciones de CODEOWNERS sobre este commit
+
+Intento 3, aprueba IMGdevelop      -> success
+16:54:13 BLOQUEA etapa iac: failure
+16:54:16 BREAK-GLASS autorizado en PR #7 por imgdevelop, publicalex

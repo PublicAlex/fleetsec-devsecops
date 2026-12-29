@@ -10,7 +10,7 @@ Prueba técnica de Ingeniero de Ciberseguridad. FleetSec S.A.S. es un escenario 
 
 | Entregable | Dónde | Estado |
 |---|---|---|
-| 01 · Pipeline DevSecOps | [docs/pipeline.md](docs/pipeline.md) | Funciona en GitHub. Break-glass sin ejecutar de principio a fin |
+| 01 · Pipeline DevSecOps | [docs/pipeline.md](docs/pipeline.md) | Funciona en GitHub. Break-glass probado con un [simulacro](docs/evidence/pipeline/break-glass.txt) |
 | 02 · VAPT y remediación | [app/](app), [tests/test_security.py](tests/test_security.py) | 10 de 10 remediaciones con pruebas. Informe con PoC en curso |
 | 03 · Hardening AWS | [terraform/](terraform), [cumplimiento](docs/cumplimiento.md), [WAF](docs/waf.md) | `plan` de 248 recursos sin errores. Demo reducida desplegada |
 | 04 · Detección y respuesta | [incident-response/](incident-response/README.md) | Completo |
