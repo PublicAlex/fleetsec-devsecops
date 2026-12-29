@@ -65,6 +65,8 @@ Para una emergencia en la que hay que desplegar aunque falle un control:
 2. Crea un Issue CRITICAL, un registro en `docs/break-glass/` y un PR.
 3. `gate` solo lo acepta con **dos aprobaciones de CODEOWNERS** sobre el último commit, distintas del autor.
 
+**Simulacro del 29 de diciembre de 2026** ([PR #7](https://github.com/PublicAlex/fleetsec-devsecops/pull/7), [evidencia](evidence/pipeline/break-glass.txt)): con un fallo de Terraform a propósito, `gate` bloqueó con 0 y con 1 aprobación, y autorizó con las 2.
+
 Las reglas de aprobación tienen pruebas automáticas. `gate` ejecuta la versión de `main`, así que un PR no puede relajar el control que lo evalúa.
 
 ## Limitaciones
@@ -72,5 +74,6 @@ Las reglas de aprobación tienen pruebas automáticas. `gate` ejecuta la versió
 - Hay un solo ambiente en AWS. Producción se queda en `plan` ([ADR-06](adr/README.md)).
 - El puntero de versión no está firmado: quien obtenga el rol de despliegue podría publicar otra imagen.
 - **Las dos cuentas aprobadoras son de la misma persona.** Demuestran el mecanismo, no una separación de funciones real. En producción deben ser dos personas.
-- El break-glass no se ha ejecutado aún en GitHub de principio a fin.
+- El workflow `break-glass` necesita la opción de GitHub "Allow GitHub Actions to create and approve pull requests". Está apagada: un administrador la activa en la emergencia y la apaga al terminar.
+- El simulacro llegó hasta la autorización de `gate`. No se unió a `main`, porque llevaba un fallo a propósito.
 - No se ha creado un Issue MEDIUM real: ZAP no encontró ninguno.

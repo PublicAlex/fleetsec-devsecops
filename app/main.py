@@ -1,6 +1,7 @@
 import logging
 import sqlite3
 import time
+from pathlib import Path
 from typing import Annotated
 from xml.etree.ElementTree import ParseError  # solo la excepcion; el parser es defusedxml
 
@@ -10,7 +11,7 @@ from defusedxml import DefusedXmlException
 from defusedxml import ElementTree as SafeET
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -22,6 +23,12 @@ from .security import RateLimiter, check_outbound_url, create_token, hash_passwo
 log = logging.getLogger("fleetsec")
 MAX_BODY = 1024 * 1024
 MAX_FETCH = 1024 * 1024
+WEB = Path(__file__).parent / "web"
+WEB_HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; "
+                               "base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "Referrer-Policy": "no-referrer",
+}
 router = APIRouter()
 bearer = HTTPBearer(auto_error=False)
 DUMMY_HASH = hash_password("usuario-inexistente")
@@ -109,7 +116,23 @@ CurrentUser = Annotated[dict, Depends(current_user)]
 
 @router.get("/", include_in_schema=False)
 def index(request: Request):
-    return RedirectResponse(f"{request.app.state.settings.root_path}/docs", 307)
+    return RedirectResponse(f"{request.app.state.settings.root_path}/lab", 307)
+
+
+# Nombres fijos: ninguna parte de la ruta del archivo viene del cliente.
+@router.get("/lab", include_in_schema=False)
+def lab():
+    return FileResponse(WEB / "lab.html", headers=WEB_HEADERS)
+
+
+@router.get("/lab.css", include_in_schema=False)
+def lab_css():
+    return FileResponse(WEB / "lab.css", headers=WEB_HEADERS)
+
+
+@router.get("/lab.js", include_in_schema=False)
+def lab_js():
+    return FileResponse(WEB / "lab.js", media_type="text/javascript", headers=WEB_HEADERS)
 
 
 @router.get("/health")

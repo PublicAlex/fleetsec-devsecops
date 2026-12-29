@@ -6,11 +6,11 @@ Prueba técnica de Ingeniero de Ciberseguridad. FleetSec S.A.S. es un escenario 
 
 **Video:** _pendiente de publicar_
 
-**API en vivo:** <https://ulegpkt3y1.execute-api.us-east-1.amazonaws.com/demo/docs> · disponible hasta el 12 de enero de 2027, solo desde Colombia, Perú y Estados Unidos. Usa datos ficticios: la base se borra en cada despliegue.
+**Demo en vivo:** [laboratorio de ataques](https://ulegpkt3y1.execute-api.us-east-1.amazonaws.com/demo/lab), que lanza 9 ataques contra la API y muestra qué capa los frena, y [documentación de la API](https://ulegpkt3y1.execute-api.us-east-1.amazonaws.com/demo/docs) · disponible hasta el 12 de enero de 2027, solo desde Colombia, Perú y Estados Unidos. Usa datos ficticios: la base se borra en cada despliegue.
 
 | Entregable | Dónde | Estado |
 |---|---|---|
-| 01 · Pipeline DevSecOps | [docs/pipeline.md](docs/pipeline.md) | Funciona en GitHub. Break-glass sin ejecutar de principio a fin |
+| 01 · Pipeline DevSecOps | [docs/pipeline.md](docs/pipeline.md) | Funciona en GitHub. Break-glass probado con un [simulacro](docs/evidence/pipeline/break-glass.txt) |
 | 02 · VAPT y remediación | [app/](app), [tests/test_security.py](tests/test_security.py) | 10 de 10 remediaciones con pruebas. Informe con PoC en curso |
 | 03 · Hardening AWS | [terraform/](terraform), [cumplimiento](docs/cumplimiento.md), [WAF](docs/waf.md) | `plan` de 248 recursos sin errores. Demo reducida desplegada |
 | 04 · Detección y respuesta | [incident-response/](incident-response/README.md) | Completo |
@@ -25,6 +25,7 @@ git clone https://github.com/PublicAlex/fleetsec-devsecops.git && cd fleetsec-de
 docker compose up --build
 ```
 
+- Laboratorio de ataques: http://127.0.0.1:8010/lab
 - API segura: http://127.0.0.1:8010/docs
 - OWASP Juice Shop, objetivo del VAPT: http://127.0.0.1:3010
 
