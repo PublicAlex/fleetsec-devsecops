@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FleetSec · Laboratorio de ataques</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header>
+  <p class="brand">FleetSec</p>
+  <h1>Ataca esta API y mira qué capa te frena</h1>
+  <p>Cada botón envía una petición real a esta misma aplicación. Ves la respuesta tal como llega, con las contraseñas y los tokens ocultos.</p>
+  <p class="note">Usa solo datos ficticios. <a href="docs">Ver la documentación de la API</a></p>
+</header>
+<main>
+  <section aria-labelledby="t-login">
+    <h2 id="t-login">Inicio de sesión</h2>
+    <form id="login" novalidate>
+      <label>Correo <input id="email" name="email" autocomplete="off" spellcheck="false" maxlength="254"></label>
+      <label>Contraseña <input id="password" name="password" autocomplete="off" spellcheck="false" maxlength="128"></label>
+      <button type="submit" class="main">Entrar</button>
+    </form>
+    <div class="fill">
+      <span>Rellenar con:</span>
+      <button type="button" data-fill="valid">Usuario de prueba válido</button>
+      <button type="button" data-fill="wrong">Contraseña equivocada</button>
+      <button type="button" data-fill="sqli">Inyección SQL</button>
+    </div>
+    <div id="login-result" class="result" aria-live="polite" hidden></div>
+  </section>
+
+  <section aria-labelledby="t-cases">
+    <div class="row">
+      <h2 id="t-cases">Casos</h2>
+      <button type="button" id="all" class="main">Probar todos</button>
+    </div>
+    <p id="summary" aria-live="polite">El WAF solo existe en la versión publicada en AWS. En local responde siempre la aplicación.</p>
+    <ol id="cases"></ol>
+  </section>
+</main>
+<footer>
+  <p>Para ver los mismos ataques cuando <strong>no</strong> hay defensa se usa OWASP Juice Shop, solo en un equipo local. Nunca se publica en internet.</p>
+</footer>
+<noscript>Esta página necesita JavaScript.</noscript>
+<script src="lab.js"></script>
+</body>
+</html>
