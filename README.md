@@ -6,6 +6,8 @@ Prueba técnica de Ingeniero de Ciberseguridad. FleetSec S.A.S. es un escenario 
 
 **Video:** _pendiente de publicar_
 
+**API en vivo:** <https://ulegpkt3y1.execute-api.us-east-1.amazonaws.com/demo/docs> · disponible hasta el 12 de enero de 2027, solo desde Colombia, Perú y Estados Unidos. Usa datos ficticios: la base se borra en cada despliegue.
+
 | Entregable | Dónde | Estado |
 |---|---|---|
 | 01 · Pipeline DevSecOps | [docs/pipeline.md](docs/pipeline.md) | Funciona en GitHub. Break-glass sin ejecutar de principio a fin |
@@ -99,7 +101,18 @@ flowchart LR
   S3 -.->|eventos de datos| CT
 ```
 
-La demo desplegada es más pequeña: una instancia EC2 privada en lugar de ECS, sin ALB ni RDS. Tiene 80 de sus 81 recursos. Falta CloudFront, porque AWS exige verificar la cuenta antes de crearlo, y sin él **la demo no tiene URL pública**.
+La demo desplegada es más pequeña: una instancia EC2 privada en lugar de ECS, sin ALB ni RDS. La entrada es API Gateway, porque AWS no habilitó CloudFront ni balanceadores en esta cuenta ([ADR-09](docs/adr/README.md)).
+
+```mermaid
+flowchart LR
+  U((Usuarios<br/>CO · PE · US)) -->|HTTPS| G[API Gateway + WAF<br/>geo · tasa · SQLi · CRS]
+  G --> L[Lambda en la VPC]
+  subgraph VPC sin salida a internet
+    L --> E[EC2 privada<br/>API en Docker]
+    E --> V[VPC endpoints]
+  end
+  V --> S[(S3 · Secrets Manager<br/>CloudWatch)]
+```
 
 ### Del commit a AWS
 
@@ -133,7 +146,7 @@ Cada una tiene una prueba del ataque rechazado y otra del uso legítimo en [`tes
 
 ## Decisiones de arquitectura
 
-Ocho ADR en [docs/adr](docs/adr/README.md): bloqueo de logs a 30 días, subredes sin salida, bucket aparte para Config, WAF en el borde, SQLite temporal, producción en `plan`, avisos de GuardDuty por tipo y despliegue por OIDC.
+Nueve ADR en [docs/adr](docs/adr/README.md): bloqueo de logs a 30 días, subredes sin salida, bucket aparte para Config, WAF en el borde, SQLite temporal, producción en `plan`, avisos de GuardDuty por tipo, despliegue por OIDC y API Gateway en la demo.
 
 ## Reporte de IA
 
@@ -177,7 +190,7 @@ La uso para proponer, redactar y comprobar. La decisión y la responsabilidad so
 - `plan` y Checkov no prueban el comportamiento real de AWS: el fallo de Config solo apareció al desplegar.
 - El enunciado pide avisar desde severidad HIGH, pero la primera señal del breach es *Medium*. Se amplió la regla ([ADR-07](docs/adr/README.md)).
 - El ASN de la alerta no coincide con el que anuncia la IP. Se documentó la diferencia en [iocs.md](incident-response/iocs.md).
-- La cuenta de AWS es nueva y tiene servicios sin habilitar: CloudFront, GuardDuty y Security Hub.
+- La cuenta de AWS es nueva y no permite usar CloudFront, GuardDuty ni Security Hub. La demo se publicó con API Gateway ([ADR-09](docs/adr/README.md)).
 
 **Limitaciones conocidas**
 

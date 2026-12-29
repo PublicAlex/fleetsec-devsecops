@@ -41,7 +41,7 @@ El despliegue ([`scripts/deploy.sh`](../scripts/deploy.sh), [`deploy.tf`](../ter
 2. Sube a S3 la misma imagen que analizaron Trivy y ZAP, y cambia el puntero `releases/current`.
 3. El servidor consulta el puntero cada minuto, descarga la versión y verifica su SHA-256.
 4. Si la versión nueva no responde en `/health` en un minuto, vuelve a la anterior.
-5. El pipeline termina en verde solo cuando ve en los logs que la versión nueva respondió.
+5. El pipeline termina en verde solo cuando ve en los logs que la versión nueva respondió y `/health` contesta en la URL pública.
 
 El rol no puede tocar el servidor, la red, IAM ni los logs. El servidor no acepta conexiones de GitHub: es él quien consulta.
 
