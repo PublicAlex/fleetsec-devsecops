@@ -14,7 +14,11 @@ echo "publicada ${hash:0:12}; esperando a que el servidor la ejecute"
 for _ in $(seq 40); do
   ok=$(aws logs filter-log-events --log-group-name "$LOG_GROUP" --log-stream-name-prefix "app-${hash:0:12}" \
     --start-time "$start" --filter-pattern '"GET /health 200"' --query 'length(events)' --output text 2>/dev/null || echo 0)
-  [[ "$ok" =~ ^[1-9] ]] && { echo "OK ${hash:0:12} responde en /health"; exit 0; }
+  if [[ "$ok" =~ ^[1-9] ]]; then
+    echo "OK ${hash:0:12} responde en /health"
+    curl -fsS --retry 6 --retry-delay 10 --retry-all-errors --max-time 15 "$APP_URL/health" && echo " desde internet"
+    exit
+  fi
   sleep 10
 done
 echo "FALLO: la version ${hash:0:12} no respondio; el servidor conserva la anterior"

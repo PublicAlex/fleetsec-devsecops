@@ -6,6 +6,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.7"
+    }
     random = {
       source  = "hashicorp/random"
       version = "~> 3.7"
@@ -13,7 +17,7 @@ terraform {
   }
 }
 
-# Region fija: WAF para CloudFront solo existe en us-east-1.
+# Region fija: toda la demo vive en us-east-1.
 provider "aws" {
   region  = "us-east-1"
   profile = var.aws_profile
